@@ -1,31 +1,21 @@
 const bcrypt = require('bcryptjs');
+const crypto = require('crypto');
 const { pool, withTransaction } = require('../config/database');
 const authConfig = require('../config/auth');
 const auditService = require('./auditService');
-const settingsService = require('./settingsService');
 const patientService = require('./patientService');
 const AppError = require('../utils/AppError');
 const labService = require('./labService');
 
 /**
- * Deterministic default password for portal accounts auto-created at
- * reception during patient registration. The PATTERN is fixed and
- * documented (SECURITY.md); the actual password differs per patient
- * because it's derived from their own mobile number:
- *
- *   <first word of hospital name>@<last 4 digits of mobile>
- *   e.g. mobile 98765xxxxx at "Chhayabithi" -> "Chhayabithi@xxxx"
- *
- * must_reset_password is always set to 1 for these accounts, so the
- * patient is forced to choose their own password on first login —
- * this is the mitigation for the pattern being guessable if someone
- * knows both the hospital name and the patient's mobile number.
+ * Generate a cryptographically random one-time password for staff-created
+ * patient portal accounts. The account is marked must_reset_password so
+ * the patient must choose a private password after first login.
  */
-async function generateDefaultPassword(mobile) {
-  const settings = await settingsService.getSettings();
-  const prefix = (settings.hospital_name || 'Hospital').split(/\s+/)[0];
-  const last4 = String(mobile || '').replace(/\D/g, '').slice(-4).padStart(4, '0');
-  return `${prefix}@${last4}`;
+async function generateDefaultPassword() {
+  // Generate a one-time secret instead of deriving credentials from public
+  // patient attributes such as the hospital name or mobile number.
+  return crypto.randomBytes(18).toString('base64url');
 }
 
 /**
@@ -56,7 +46,7 @@ async function createPortalAccount(patientId, payload, actorUserId) {
       await conn.execute('UPDATE patients SET email = :email WHERE id = :id', { email, id: patientId });
     }
 
-    const tempPassword = payload.temporaryPassword || (await generateDefaultPassword(patient.mobile));
+    const tempPassword = payload.temporaryPassword || (await generateDefaultPassword());
     const passwordHash = await bcrypt.hash(tempPassword, authConfig.bcryptRounds);
 
     const [result] = await conn.execute(
@@ -118,7 +108,7 @@ async function resetPortalPassword(patientId, actorUserId) {
     if (!account) throw new AppError('This patient does not have a portal account yet', 404);
     if (!account.is_active) throw new AppError('This patient portal account is inactive', 409);
 
-    const temporaryPassword = await generateDefaultPassword(patient.mobile);
+    const temporaryPassword = await generateDefaultPassword();
     const passwordHash = await bcrypt.hash(temporaryPassword, authConfig.bcryptRounds);
 
     await conn.execute(

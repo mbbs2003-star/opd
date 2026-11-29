@@ -1,7 +1,7 @@
 name: Security and Tests
 on:
   push:
-    branches: [main, 'hardening/**']
+    branches: [main, 'hardening/**', 'fix/**']
   pull_request:
     branches: [main]
 jobs:
@@ -13,7 +13,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm install
+      - run: npm ci
       - run: find . -name '*.js' -not -path './node_modules/*' -print0 | xargs -0 -n1 node --check
       - run: npm test
       - run: npm audit --audit-level=high

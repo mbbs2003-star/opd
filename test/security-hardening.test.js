@@ -59,8 +59,12 @@ test('branding uploads do not permit SVG files', () => {
 test('production dependency floor is hardened', () => {
   const pkg = require('../package.json');
   assert.match(pkg.dependencies.express, /4\.22/);
-  assert.match(pkg.dependencies.multer, /2\.4/);
+  assert.match(pkg.dependencies.multer, /2\.5/);
+  assert.match(pkg.dependencies.nodemailer, /10\.1\.4/);
   assert.match(pkg.dependencies.helmet, /8\.3/);
+  assert.match(pkg.overrides['body-parser'], /1\.20\.9/);
+  assert.match(pkg.overrides['ip-address'], /10\.7\.4/);
+  assert.match(pkg.overrides.qs, /6\.16\.1/);
 });
 
 
