@@ -295,3 +295,14 @@ test('only completing a doctor consultation prompts to print the latest prescrip
   assert.match(view, /'\/prescriptions\/' \+ encodeURIComponent\(prescriptionId\) \+ '\/print'/);
   assert.match(view, /params\.delete\('printPrescriptionId'\)/);
 });
+
+
+test('doctor prescription print table and text use the larger readable A4 typography overrides', () => {
+  const view = fs.readFileSync(path.join(__dirname, '..', 'views', 'print', 'prescription.ejs'), 'utf8');
+  const css = fs.readFileSync(path.join(__dirname, '..', 'public', 'css', 'prescription-readability.css'), 'utf8');
+  assert.match(view, /href="\/css\/prescription-readability\.css"/);
+  assert.match(css, /\.prescription-one-page\s*\{[^}]*font-size:\s*11px/s);
+  assert.match(css, /\.rx-compact-table th,[\s\S]*?\.rx-compact-table td\s*\{[^}]*font-size:\s*10px/s);
+  assert.match(css, /\.rx-bengali-row td\s*\{[^}]*font-size:\s*8px/s);
+  assert.match(css, /@media print/);
+});
