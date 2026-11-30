@@ -103,11 +103,40 @@ async function consultation(req, res, next, forcedQuery = null) {
                   THEN GREATEST(pb.quantity - COALESCE(pb.reserved_quantity, 0), 0)
                   ELSE 0 END
               ), 0) AS available_stock,
-              COALESCE(MAX(pm.reorder_level), 0) AS reorder_level
+              COALESCE(MAX(pm.reorder_level), 0) AS reorder_level,
+              MAX(previous_regimen.previous_medicine_form) AS previous_medicine_form,
+              MAX(previous_regimen.previous_dosage) AS previous_dosage,
+              MAX(previous_regimen.previous_frequency) AS previous_frequency,
+              MAX(previous_regimen.previous_duration) AS previous_duration,
+              MAX(previous_regimen.previous_route) AS previous_route,
+              MAX(previous_regimen.previous_quantity) AS previous_quantity,
+              MAX(previous_regimen.previous_instructions) AS previous_instructions
        FROM medicines m
        LEFT JOIN pharmacy_medicines pm
          ON pm.medicine_id = m.id AND pm.branch_id = :branchId AND pm.is_active = 1
        LEFT JOIN pharmacy_batches pb ON pb.medicine_id = pm.id
+       LEFT JOIN (
+         SELECT latest.*
+         FROM (
+           SELECT pi.medicine_id,
+                  pi.medicine_form AS previous_medicine_form,
+                  pi.dosage AS previous_dosage,
+                  pi.frequency AS previous_frequency,
+                  pi.duration AS previous_duration,
+                  pi.route AS previous_route,
+                  pi.quantity AS previous_quantity,
+                  pi.instructions AS previous_instructions,
+                  pr.created_at AS previous_prescribed_at,
+                  ROW_NUMBER() OVER (
+                    PARTITION BY pi.medicine_id
+                    ORDER BY pr.created_at DESC, pr.id DESC, pi.id DESC
+                  ) AS regimen_rank
+           FROM prescription_items pi
+           INNER JOIN prescriptions pr ON pr.id = pi.prescription_id
+           WHERE pi.medicine_id IS NOT NULL AND pr.is_current = 1
+         ) latest
+         WHERE latest.regimen_rank = 1
+       ) previous_regimen ON previous_regimen.medicine_id = m.id
        WHERE m.is_active = 1
        GROUP BY m.id, m.name, m.strength, m.composition, m.form
        ORDER BY m.name LIMIT 500`,
