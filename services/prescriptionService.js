@@ -378,7 +378,7 @@ async function getPrescription(prescriptionId) {
             COALESCE(av.weight_kg, vt.weight_kg) AS weight_kg,
             COALESCE(av.height_cm, vt.height_cm) AS height_cm,
             av.respiratory_rate,
-            v.visit_code, b.name AS branch_name, b.address AS branch_address, b.phone AS branch_phone, b.email AS branch_email
+            v.visit_code, v.branch_id AS visit_branch_id, b.name AS branch_name, b.address AS branch_address, b.phone AS branch_phone, b.email AS branch_email
      FROM prescriptions pr
      JOIN patients p ON p.id = pr.patient_id
      LEFT JOIN patient_addresses pa ON pa.patient_id = p.id
@@ -398,8 +398,24 @@ async function getPrescription(prescriptionId) {
   if (!prescription) return null;
 
   let [items] = await pool.execute(
-    'SELECT * FROM prescription_items WHERE prescription_id = :id ORDER BY sort_order',
-    { id: prescriptionId }
+    `SELECT pi.*,
+            COALESCE(stock.available_stock, 0) AS available_stock,
+            COALESCE(stock.reorder_level, 0) AS reorder_level
+     FROM prescription_items pi
+     LEFT JOIN (
+       SELECT pm.medicine_id,
+              SUM(CASE WHEN pb.expiry_date >= CURDATE()
+                THEN GREATEST(pb.quantity - COALESCE(pb.reserved_quantity, 0), 0)
+                ELSE 0 END) AS available_stock,
+              MAX(pm.reorder_level) AS reorder_level
+       FROM pharmacy_medicines pm
+       LEFT JOIN pharmacy_batches pb ON pb.medicine_id = pm.id
+       WHERE pm.branch_id = :branchId AND pm.is_active = 1
+       GROUP BY pm.medicine_id
+     ) stock ON stock.medicine_id = pi.medicine_id
+     WHERE pi.prescription_id = :id
+     ORDER BY pi.sort_order`,
+    { id: prescriptionId, branchId: prescription.visit_branch_id }
   );
   const { buildPrescriptionInstructions } = require('../utils/prescriptionText');
   items = items.map(item => ({ ...item, prescriptionText: buildPrescriptionInstructions(item) }));
