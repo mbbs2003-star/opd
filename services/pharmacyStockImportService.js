@@ -114,7 +114,6 @@ async function commit(csv, sourceName, reportDate, userId) {
     const prepared = [];
     for (const row of rows) {
       const match = await matchMedicine(conn, branchId, row.medicineName);
-      if (!match.medicine) throw new AppError('Cannot import row ' + row.rowNumber + ': medicine match is missing or ambiguous (' + row.medicineName + ').', 422);
       let medicine = match.medicine;
       if (!medicine && match.ambiguous) {
         throw new AppError('Cannot safely create medicine for row ' + row.rowNumber + ': similar medicine names already exist (' + row.medicineName + '). Resolve the match in the medicine master first.', 409);
