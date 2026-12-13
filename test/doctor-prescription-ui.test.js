@@ -379,7 +379,7 @@ test('printed Rx table shows branch stock indicators and larger Bengali instruct
 test('printed prescription header includes patient address, referral attribution, BP, weight and date', () => {
   const service = fs.readFileSync(path.join(__dirname, '..', 'services', 'prescriptionService.js'), 'utf8');
   const view = fs.readFileSync(path.join(__dirname, '..', 'views', 'print', 'prescription.ejs'), 'utf8');
-  assert.match(service, /CONCAT_WS\(', ', NULLIF\(pa\.address, ''\)[\s\S]*?pa\.pin_code\) AS address/);
+  assert.match(service, /CONCAT_WS\\(', ', NULLIF\\(pa\\.address, ''\\)[\\s\\S]*?NULLIF\\(pa\\.pin_code, ''\\)\\) AS address/);
   assert.match(service, /COALESCE\(NULLIF\(a\.referral_code, ''\), NULLIF\(p\.referral_code, ''\)\) AS referral_code/);
   assert.match(service, /rp\.provider_name AS referral_provider_name/);
   assert.match(service, /LEFT JOIN referral_providers rp ON rp\.id = COALESCE\(a\.referral_provider_id, p\.referral_provider_id\)/);
