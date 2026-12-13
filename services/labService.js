@@ -39,7 +39,7 @@ async function listTests(branchId, filters = {}) {
 
 async function getTest(testId) {
   const [[test]] = await pool.execute(
-    'SELECT t.*,l.name laboratory_name,l.branch_id,s.name section_name,c.name category_name FROM lab_tests t JOIN laboratories l ON l.id=t.laboratory_id LEFT JOIN lab_sections s ON s.id=t.section_id LEFT JOIN lab_test_categories c ON c.id=t.category_id WHERE t.id=:id AND t.deleted_at IS NULL',
+    'SELECT t.*,l.name laboratory_name,l.branch_id,ri.price_review_required,ri.source_row_number,ri.source_document,s.name section_name,c.name category_name FROM lab_tests t JOIN laboratories l ON l.id=t.laboratory_id LEFT JOIN lab_test_rate_imports ri ON ri.test_id=t.id LEFT JOIN lab_sections s ON s.id=t.section_id LEFT JOIN lab_test_categories c ON c.id=t.category_id WHERE t.id=:id AND t.deleted_at IS NULL',
     { id:testId }
   );
   if (!test) return null;
