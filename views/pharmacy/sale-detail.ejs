@@ -1,5 +1,161 @@
-<div class="d-flex justify-content-between mb-3"><div><h4>Pharmacy Bill <code><%=sale.sale_number%></code></h4><div><%=sale.patient_name||sale.customer_name||'Walk-in Customer'%> <small><%=sale.health_id||sale.customer_mobile||''%></small></div><div class="small text-muted">Doctor: <%=sale.doctor_name_snapshot||'Not specified'%> · <%=sale.status%></div></div><div class="d-flex gap-2"><a class="btn btn-outline-secondary" href="/pharmacy/sales">Sales History</a><button class="btn btn-primary" onclick="window.print()">Print Bill / Receipt</button></div></div>
-<div class="card"><div class="table-responsive"><table class="table"><thead><tr><th>Medicine / Composition</th><th>HSN</th><th>Batch</th><th>Expiry</th><th>Qty</th><th>Rate</th><th>Discount</th><th>Tax</th><th>Total</th></tr></thead><tbody><%items.forEach(i=>{%><tr><td><strong><%=i.medicine_name_snapshot%></strong><small class="d-block text-muted"><%=i.composition_snapshot||''%> · <%=i.dosage_form_snapshot||''%></small></td><td><%=i.hsn_code_snapshot||'—'%></td><td><%=i.batch_number_snapshot%></td><td><%=formatDate(i.expiry_date_snapshot)%></td><td><%=i.quantity%> <%=i.unit_type==='PACK'?'Pack':'Loose'%></td><td>₹<%=Number(i.unit_price).toFixed(2)%></td><td>₹<%=Number(i.discount_amount).toFixed(2)%></td><td>₹<%=Number(i.tax_amount).toFixed(2)%></td><td>₹<%=Number(i.line_total).toFixed(2)%></td></tr><%})%></tbody></table></div><div class="card-body text-end">Gross ₹<%=Number(sale.gross_amount).toFixed(2)%> · Discount ₹<%=Number(sale.discount_amount).toFixed(2)%> · Tax ₹<%=Number(sale.tax_amount).toFixed(2)%><h5>Net ₹<%=Number(sale.net_amount).toFixed(2)%></h5>Paid ₹<%=Number(sale.paid_amount).toFixed(2)%> · Due ₹<%=Number(sale.due_amount).toFixed(2)%></div></div>
-<% if (sale.status!=='CANCELLED' && sale.status!=='RETURNED') { %><div class="card mt-3"><div class="card-header"><strong>Sales Return</strong></div><div class="card-body"><form method="POST" action="/pharmacy/sales/<%=sale.id%>/returns" id="saleReturn"><input type="hidden" name="_csrf" value="<%=csrfToken%>"><input type="hidden" name="itemsJson" id="returnItems"><div class="table-responsive"><table class="table table-sm"><thead><tr><th>Medicine</th><th>Sold qty</th><th>Return qty</th></tr></thead><tbody><%items.forEach(i=>{%><tr><td><%=i.medicine_name_snapshot%> · <%=i.batch_number_snapshot%></td><td><%=i.quantity%> <%=i.unit_type==='PACK'?'Pack':'Loose'%> (returned: <%=i.returned_quantity||0%>)</td><td><input class="form-control form-control-sm return-qty" type="number" min="0" max="<%=Math.max(0,Number(i.quantity)-Number(i.returned_quantity||0))%>" step=".001" value="0" data-id="<%=i.id%>"></td></tr><%})%></tbody></table></div><div class="row g-2"><div class="col-md-6"><input required name="reason" class="form-control" placeholder="Reason for return"></div><div class="col-md-3"><select name="refundMethod" class="form-select"><option value="CREDIT_NOTE">Credit note</option><option value="CASH">Cash refund</option><option value="UPI">UPI refund</option><option value="CARD">Card refund</option></select></div><div class="col-md-3 form-check align-self-center"><input class="form-check-input" type="checkbox" name="restock" id="restock" checked><label class="form-check-label" for="restock">Return to sellable stock</label></div></div><button class="btn btn-warning mt-3">Post Sales Return</button></form></div></div><% } %>
-<style>@media print{.btn,.card-header form{display:none!important}body{background:#fff!important}.card{border:0!important}}</style>
-<script>document.getElementById('saleReturn')?.addEventListener('submit',e=>{const items=[...document.querySelectorAll('.return-qty')].map(x=>({saleItemId:x.dataset.id,quantity:x.value})).filter(x=>Number(x.quantity)>0);document.getElementById('returnItems').value=JSON.stringify(items);if(!items.length){e.preventDefault();alert('Enter a return quantity for at least one item.');}});</script>
+<link rel="stylesheet" href="/css/print.css">
+<script src="/js/print.js"></script>
+
+<div class="sale-screen-heading d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <h4 class="mb-1">Pharmacy Bill <code><%= sale.sale_number %></code></h4>
+    <div class="text-muted small">Review the bill below or print the official Chhayabithi pharmacy receipt.</div>
+  </div>
+  <div class="d-flex gap-2">
+    <a class="btn btn-outline-secondary" href="/pharmacy/sales">Sales History</a>
+    <button type="button" class="btn btn-primary" data-print-action="print"><i class="bi bi-printer me-1"></i> Print Bill / Receipt</button>
+  </div>
+</div>
+
+<div class="print-sheet pharmacy-bill-sheet">
+  <%- include('../print/_header') %>
+  <div class="doc-title">PHARMACY BILL / CASH MEMO</div>
+
+  <div class="pharmacy-bill-meta">
+    <div><span class="bill-label">Bill No.</span><strong><%= sale.sale_number %></strong></div>
+    <div><span class="bill-label">Date &amp; Time</span><strong><%= formatDateTime(sale.sale_date) %></strong></div>
+    <div><span class="bill-label">Payment Status</span><strong><%= sale.status %></strong></div>
+    <div><span class="bill-label">Patient / Customer</span><strong><%= sale.patient_name || sale.customer_name || 'Walk-in Customer' %></strong></div>
+    <div><span class="bill-label">Health ID</span><strong><%= sale.health_id || '—' %></strong></div>
+    <div><span class="bill-label">Mobile</span><strong><%= sale.customer_mobile || '—' %></strong></div>
+    <div><span class="bill-label">Doctor</span><strong><%= sale.doctor_name_snapshot || '—' %></strong></div>
+    <div><span class="bill-label">Payment Method</span><strong><%= sale.payment_method || '—' %></strong></div>
+    <% if (sale.reference_number) { %><div><span class="bill-label">Payment Reference</span><strong><%= sale.reference_number %></strong></div><% } %>
+  </div>
+
+  <table class="print-table pharmacy-bill-table">
+    <thead>
+      <tr>
+        <th>#</th><th>Medicine / Composition</th><th>HSN</th><th>Batch</th><th>Expiry</th>
+        <th class="num">Qty</th><th class="num">Rate (₹)</th><th class="num">Discount (₹)</th><th class="num">GST (₹)</th><th class="num">Amount (₹)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% items.forEach(function(i,index){ %>
+        <tr>
+          <td><%= index + 1 %></td>
+          <td><strong><%= i.medicine_name_snapshot %></strong><% if (i.composition_snapshot || i.dosage_form_snapshot) { %><small class="d-block"><%= [i.composition_snapshot, i.dosage_form_snapshot].filter(Boolean).join(' · ') %></small><% } %></td>
+          <td><%= i.hsn_code_snapshot || '—' %></td>
+          <td><%= i.batch_number_snapshot || '—' %></td>
+          <td><%= formatDate(i.expiry_date_snapshot) %></td>
+          <td class="num"><%= i.quantity %> <%= i.unit_type === 'PACK' ? 'Pack' : 'Loose' %></td>
+          <td class="num"><%= Number(i.unit_price || 0).toFixed(2) %></td>
+          <td class="num"><%= Number(i.discount_amount || 0).toFixed(2) %></td>
+          <td class="num"><%= Number(i.tax_amount || 0).toFixed(2) %></td>
+          <td class="num"><strong><%= Number(i.line_total || 0).toFixed(2) %></strong></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+
+  <div class="pharmacy-bill-bottom">
+    <div class="pharmacy-bill-payment">
+      <% if (payments && payments.length) { %>
+        <strong>Payment Details</strong>
+        <% payments.forEach(function(p){ %>
+          <div><%= p.receipt_number || 'Receipt' %> · <%= p.method || '—' %> · ₹<%= Number(p.amount || 0).toFixed(2) %></div>
+        <% }) %>
+      <% } %>
+      <% if (sale.notes) { %><div class="mt-2"><strong>Notes:</strong> <%= sale.notes %></div><% } %>
+    </div>
+    <div class="pharmacy-bill-totals">
+      <div><span>Gross Amount</span><strong>₹<%= Number(sale.gross_amount || 0).toFixed(2) %></strong></div>
+      <div><span>Discount</span><strong>₹<%= Number(sale.discount_amount || 0).toFixed(2) %></strong></div>
+      <div><span>GST / Tax</span><strong>₹<%= Number(sale.tax_amount || 0).toFixed(2) %></strong></div>
+      <div class="bill-net"><span>Net Payable</span><strong>₹<%= Number(sale.net_amount || 0).toFixed(2) %></strong></div>
+      <div><span>Amount Paid</span><strong>₹<%= Number(sale.paid_amount || 0).toFixed(2) %></strong></div>
+      <div><span>Balance Due</span><strong>₹<%= Number(sale.due_amount || 0).toFixed(2) %></strong></div>
+    </div>
+  </div>
+
+  <div class="pharmacy-bill-signatures">
+    <span>Customer Signature</span>
+    <span>Pharmacist / Authorized Signatory</span>
+  </div>
+  <div class="print-footer-note">Thank you. Please retain this bill for your records. Medicines once sold are subject to applicable return policy.</div>
+
+  <div class="print-actions no-print">
+    <button type="button" data-print-action="print" class="btn btn-primary">Print Bill / Receipt</button>
+    <button type="button" data-print-action="close" class="btn btn-outline-secondary">Close</button>
+  </div>
+</div>
+
+<% if (sale.status !== 'CANCELLED' && sale.status !== 'RETURNED') { %>
+<div class="card mt-3 sale-return-panel">
+  <div class="card-header"><strong>Sales Return</strong></div>
+  <div class="card-body">
+    <form method="POST" action="/pharmacy/sales/<%= sale.id %>/returns" id="saleReturn">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <input type="hidden" name="itemsJson" id="returnItems">
+      <div class="table-responsive">
+        <table class="table table-sm">
+          <thead><tr><th>Medicine</th><th>Sold qty</th><th>Return qty</th></tr></thead>
+          <tbody>
+            <% items.forEach(function(i){ %>
+              <tr>
+                <td><%= i.medicine_name_snapshot %> · <%= i.batch_number_snapshot %></td>
+                <td><%= i.quantity %> <%= i.unit_type === 'PACK' ? 'Pack' : 'Loose' %> (returned: <%= i.returned_quantity || 0 %>)</td>
+                <td><input class="form-control form-control-sm return-qty" type="number" min="0" max="<%= Math.max(0, Number(i.quantity) - Number(i.returned_quantity || 0)) %>" step=".001" value="0" data-id="<%= i.id %>"></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+      <div class="row g-2">
+        <div class="col-md-6"><input required name="reason" class="form-control" placeholder="Reason for return"></div>
+        <div class="col-md-3"><select name="refundMethod" class="form-select"><option value="CREDIT_NOTE">Credit note</option><option value="CASH">Cash refund</option><option value="UPI">UPI refund</option><option value="CARD">Card refund</option></select></div>
+        <div class="col-md-3 form-check align-self-center"><input class="form-check-input" type="checkbox" name="restock" id="restock" checked><label class="form-check-label" for="restock">Return to sellable stock</label></div>
+      </div>
+      <button class="btn btn-warning mt-3">Post Sales Return</button>
+    </form>
+  </div>
+</div>
+<% } %>
+
+<style>
+.pharmacy-bill-sheet{max-width:900px;margin:0 auto;background:#fff;color:#111;font-size:11px}
+.pharmacy-bill-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 18px;margin:12px 0 16px;padding:10px;border:1px solid #cbd5d5;border-radius:4px}
+.pharmacy-bill-meta>div{display:flex;flex-direction:column;gap:2px;min-width:0;overflow-wrap:anywhere}
+.bill-label{font-size:9px;color:#555;text-transform:uppercase;letter-spacing:.04em}
+.pharmacy-bill-table{font-size:10px}
+.pharmacy-bill-table th,.pharmacy-bill-table td{font-size:9px;padding:5px 4px}
+.pharmacy-bill-table small{font-size:8px;color:#555}
+.pharmacy-bill-bottom{display:flex;justify-content:space-between;gap:24px;margin-top:14px;align-items:flex-start}
+.pharmacy-bill-payment{flex:1;font-size:10px}
+.pharmacy-bill-totals{width:280px;max-width:48%}
+.pharmacy-bill-totals>div{display:flex;justify-content:space-between;gap:12px;padding:3px 0;border-bottom:1px dotted #ddd}
+.pharmacy-bill-totals .bill-net{font-size:13px;font-weight:800;border-top:2px solid #333;border-bottom:1px solid #aaa;margin-top:4px;padding:6px 0}
+.pharmacy-bill-signatures{display:flex;justify-content:space-between;gap:30px;margin-top:48px}
+.pharmacy-bill-signatures span{width:220px;border-top:1px solid #333;padding-top:5px;text-align:center;font-size:10px}
+@media(max-width:650px){.pharmacy-bill-meta{grid-template-columns:repeat(2,minmax(0,1fr))}.pharmacy-bill-bottom{flex-direction:column}.pharmacy-bill-totals{width:100%;max-width:none}}
+@media print{
+  @page{size:A4 portrait;margin:10mm}
+  html,body{background:#fff!important;color:#000!important}
+  .hms-shell,.hms-main{display:block!important;min-height:0!important}
+  .hms-sidebar,.hms-header,.hms-sidebar-backdrop,.sale-screen-heading,.sale-return-panel,.no-print{display:none!important}
+  .hms-content{padding:0!important;margin:0!important}
+  .pharmacy-bill-sheet{width:100%;max-width:none;margin:0;padding:0;box-shadow:none;border:0}
+  .pharmacy-bill-table{break-inside:auto}
+  .pharmacy-bill-table tr{break-inside:avoid;page-break-inside:avoid}
+  .pharmacy-bill-meta,.pharmacy-bill-bottom,.pharmacy-bill-signatures{break-inside:avoid;page-break-inside:avoid}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+
+<script>
+document.getElementById('saleReturn')?.addEventListener('submit', function(event) {
+  const selected = [...document.querySelectorAll('.return-qty')]
+    .map(input => ({ saleItemId: input.dataset.id, quantity: input.value }))
+    .filter(item => Number(item.quantity) > 0);
+  document.getElementById('returnItems').value = JSON.stringify(selected);
+  if (!selected.length) {
+    event.preventDefault();
+    alert('Enter a return quantity for at least one item.');
+  }
+});
+</script>

@@ -16,7 +16,7 @@ const registrationValidators = [
   body('gender').isIn(['Male', 'Female', 'Other']).withMessage('Gender is required'),
   body('mobile').matches(/^[6-9]\d{9}$/).withMessage('Enter a valid 10-digit mobile number'),
   body('branchId').isInt().withMessage('Branch is required'),
-  body('aadhaar').optional({ checkFalsy: true }).matches(/^\d{12}$/).withMessage('Aadhaar must be 12 digits'),
+  body('aadhaar').optional({ checkFalsy: true }).customSanitizer(value => String(value).replace(/\s+/g, '')).matches(/^\d{12}$/).withMessage('Aadhaar must be 12 digits'),
   body('altMobile').optional({ checkFalsy: true }).matches(/^[6-9]\d{9}$/).withMessage('Alternate mobile is invalid'),
   body('email').optional({ checkFalsy: true }).isEmail().withMessage('Enter a valid email address'),
   body('pinCode').optional({ checkFalsy: true }).matches(/^\d{6}$/).withMessage('PIN code must be 6 digits')
@@ -27,7 +27,7 @@ const editValidators = [
   body('name').trim().notEmpty().withMessage('Patient name is required'),
   body('gender').isIn(['Male', 'Female', 'Other']).withMessage('Gender is required'),
   body('mobile').matches(/^[6-9]\d{9}$/).withMessage('Enter a valid 10-digit mobile number'),
-  body('aadhaar').optional({ checkFalsy: true }).matches(/^\d{12}$/).withMessage('Aadhaar must be 12 digits'),
+  body('aadhaar').optional({ checkFalsy: true }).customSanitizer(value => String(value).replace(/\s+/g, '')).matches(/^\d{12}$/).withMessage('Aadhaar must be 12 digits'),
   body('altMobile').optional({ checkFalsy: true }).matches(/^[6-9]\d{9}$/).withMessage('Alternate mobile is invalid'),
   body('email').optional({ checkFalsy: true }).isEmail().withMessage('Enter a valid email address'),
   body('pinCode').optional({ checkFalsy: true }).matches(/^\d{6}$/).withMessage('PIN code must be 6 digits')

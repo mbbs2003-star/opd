@@ -361,7 +361,12 @@ async function amendPrescription(prescriptionId, items, reason, actorUserId) {
 
 async function getPrescription(prescriptionId) {
   const [[prescription]] = await pool.execute(
-    `SELECT pr.*, p.health_id, p.name AS patient_name, p.age_years, p.gender, p.mobile, p.email, pa.address,
+    `SELECT pr.*, p.health_id, p.name AS patient_name, p.age_years, DATE_FORMAT(p.dob, '%Y-%m-%d') AS patient_dob, p.gender, p.mobile, p.email,
+            CONCAT_WS(', ', NULLIF(pa.address, ''), NULLIF(pa.village_town, ''),
+              NULLIF(pa.police_station, ''), NULLIF(pa.district, ''),
+              NULLIF(pa.state, ''), NULLIF(pa.pin_code, '')) AS address,
+            COALESCE(NULLIF(a.referral_code, ''), NULLIF(p.referral_code, '')) AS referral_code,
+            rp.provider_name AS referral_provider_name,
             m.allergies,
             u.name AS doctor_name, d.qualification, d.professional_reg_number, d.specialisation, d.address AS doctor_address, d.mobile AS doctor_mobile, d.email AS doctor_email,
             dept.name AS department_name,
@@ -387,6 +392,7 @@ async function getPrescription(prescriptionId) {
      JOIN users u ON u.id = d.user_id
      JOIN opd_visits v ON v.id = pr.visit_id
      JOIN appointments a ON a.id = v.appointment_id
+     LEFT JOIN referral_providers rp ON rp.id = COALESCE(a.referral_provider_id, p.referral_provider_id)
      JOIN departments dept ON dept.id = a.department_id
      JOIN branches b ON b.id = v.branch_id
      LEFT JOIN opd_consultations c ON c.visit_id = pr.visit_id
@@ -396,6 +402,10 @@ async function getPrescription(prescriptionId) {
     { id: prescriptionId }
   );
   if (!prescription) return null;
+  prescription.patient_age_full = require('../utils/age').formatPatientAge(
+    prescription.patient_dob,
+    prescription.created_at
+  );
 
   let [items] = await pool.execute(
     `SELECT pi.*,

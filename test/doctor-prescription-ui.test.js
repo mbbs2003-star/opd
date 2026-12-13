@@ -374,3 +374,19 @@ test('printed Rx table shows branch stock indicators and larger Bengali instruct
   assert.match(readabilityCss, /\.rx-bengali-row td\s*\{[^}]*font-size:\s*14px/s);
   assert.match(readabilityCss, /\.rx-bengali-row td\s*\{[^}]*font-size:\s*13\.5px/s);
 });
+
+
+test('printed prescription header includes patient address, referral attribution, BP, weight and date', () => {
+  const service = fs.readFileSync(path.join(__dirname, '..', 'services', 'prescriptionService.js'), 'utf8');
+  const view = fs.readFileSync(path.join(__dirname, '..', 'views', 'print', 'prescription.ejs'), 'utf8');
+  assert.ok(service.includes("CONCAT_WS(', ', NULLIF(pa.address, '')"));
+  assert.match(service, /COALESCE\(NULLIF\(a\.referral_code, ''\), NULLIF\(p\.referral_code, ''\)\) AS referral_code/);
+  assert.match(service, /rp\.provider_name AS referral_provider_name/);
+  assert.match(service, /LEFT JOIN referral_providers rp ON rp\.id = COALESCE\(a\.referral_provider_id, p\.referral_provider_id\)/);
+  assert.match(view, /class="rx-patient-address"/);
+  assert.match(view, /prescription\.referral_code/);
+  assert.match(view, /prescription\.referral_provider_name/);
+  assert.match(view, /prescription\.weight_kg/);
+  assert.match(view, /prescription\.bp/);
+  assert.match(view, /formatDateTime\(prescription\.created_at\)/);
+});
