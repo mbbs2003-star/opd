@@ -78,7 +78,7 @@ async function preview(csv, userId) {
   for (const row of rows) {
     const match = await matchMedicine(pool, branchId, row.medicineName);
     if (!match.medicine) {
-      result.push({ ...row, status: match.ambiguous ? 'AMBIGUOUS_MEDICINE' : 'MEDICINE_NOT_FOUND', medicineId: null });
+      result.push({ ...row, status: match.ambiguous ? 'AMBIGUOUS_MEDICINE' : 'CREATE_MEDICINE', medicineId: null, proposedMedicineName: row.medicineName, unitsPerPack: 1, targetBaseQuantity: row.quantity });
       continue;
     }
     const medicine = match.medicine;
@@ -114,8 +114,18 @@ async function commit(csv, sourceName, reportDate, userId) {
     const prepared = [];
     for (const row of rows) {
       const match = await matchMedicine(conn, branchId, row.medicineName);
-      if (!match.medicine) throw new AppError('Cannot import row ' + row.rowNumber + ': medicine match is missing or ambiguous (' + row.medicineName + ').', 422);
-      const medicine = match.medicine;
+      let medicine = match.medicine;
+      if (!medicine && match.ambiguous) {
+        throw new AppError('Cannot safely create medicine for row ' + row.rowNumber + ': similar medicine names already exist (' + row.medicineName + '). Resolve the match in the medicine master first.', 409);
+      }
+      if (!medicine) {
+        const sku = 'IMP' + crypto.createHash('sha256').update(String(branchId) + '|' + row.medicineName.toUpperCase()).digest('hex').slice(0, 12).toUpperCase();
+        const [createdMedicine] = await conn.execute(
+          'INSERT INTO pharmacy_medicines(branch_id,sku,name,mrp,purchase_rate,sale_rate,units_per_pack,loose_unit_name,pack_unit_name,is_active,created_by) VALUES(:branch,:sku,:name,:mrp,0,:sale,1,\'Unit\',\'Pack\',1,:user)',
+          { branch: branchId, sku, name: row.medicineName.slice(0, 180), mrp: row.mrp, sale: row.mrp, user: userId }
+        );
+        medicine = { id: createdMedicine.insertId, name: row.medicineName, purchase_rate: 0, sale_rate: row.mrp, units_per_pack: 1 };
+      }
       const [[batch]] = await conn.execute(
         'SELECT id,quantity,reserved_quantity,expiry_date FROM pharmacy_batches WHERE medicine_id=:medicine AND UPPER(TRIM(batch_number))=UPPER(TRIM(:batch)) FOR UPDATE',
         { medicine: medicine.id, batch: row.batchNumber }
