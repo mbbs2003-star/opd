@@ -21,7 +21,7 @@ async function getLaboratoryForBranch(branchId, conn = pool) {
 
 async function getAvailableTestsForBranch(branchId) {
   const [rows] = await pool.execute(
-    'SELECT t.id,t.code,t.name,t.short_name,t.test_type,t.specimen_type,t.container_type,t.fasting_required,t.patient_preparation,t.methodology,t.tat_minutes,t.price,t.is_accredited,c.name category_name,s.name section_name FROM lab_tests t JOIN laboratories l ON l.id=t.laboratory_id LEFT JOIN lab_test_categories c ON c.id=t.category_id LEFT JOIN lab_sections s ON s.id=t.section_id WHERE l.branch_id=:branchId AND l.is_active=1 AND l.deleted_at IS NULL AND t.is_active=1 AND t.deleted_at IS NULL ORDER BY c.sort_order,s.name,t.name',
+    'SELECT t.id,t.code,t.name,t.short_name,t.test_type,t.specimen_type,t.container_type,t.fasting_required,t.patient_preparation,t.methodology,t.tat_minutes,t.price,t.is_accredited,ri.price_review_required,ri.source_row_number,c.name category_name,s.name section_name FROM lab_tests t JOIN laboratories l ON l.id=t.laboratory_id LEFT JOIN lab_test_rate_imports ri ON ri.test_id=t.id LEFT JOIN lab_test_categories c ON c.id=t.category_id LEFT JOIN lab_sections s ON s.id=t.section_id WHERE l.branch_id=:branchId AND l.is_active=1 AND l.deleted_at IS NULL AND t.is_active=1 AND t.deleted_at IS NULL ORDER BY c.sort_order,s.name,t.name',
     { branchId }
   );
   return rows;
@@ -32,14 +32,14 @@ async function listTests(branchId, filters = {}) {
   const where = ['l.branch_id=:branchId','l.is_active=1','t.is_active=1','t.deleted_at IS NULL'];
   if (filters.q) { params.q='%'+String(filters.q).trim()+'%'; where.push('(t.name LIKE :q OR t.code LIKE :q OR t.short_name LIKE :q)'); }
   if (filters.testType) { params.testType=filters.testType; where.push('t.test_type=:testType'); }
-  const sql = 'SELECT t.*,s.name section_name,c.name category_name FROM lab_tests t JOIN laboratories l ON l.id=t.laboratory_id LEFT JOIN lab_sections s ON s.id=t.section_id LEFT JOIN lab_test_categories c ON c.id=t.category_id WHERE '+where.join(' AND ')+' ORDER BY c.sort_order,t.name';
+  const sql = 'SELECT t.*,ri.price_review_required,ri.source_row_number,ri.source_document,s.name section_name,c.name category_name FROM lab_tests t JOIN laboratories l ON l.id=t.laboratory_id LEFT JOIN lab_test_rate_imports ri ON ri.test_id=t.id LEFT JOIN lab_sections s ON s.id=t.section_id LEFT JOIN lab_test_categories c ON c.id=t.category_id WHERE '+where.join(' AND ')+' ORDER BY c.sort_order,t.name';
   const [rows] = await pool.execute(sql, params);
   return rows;
 }
 
 async function getTest(testId) {
   const [[test]] = await pool.execute(
-    'SELECT t.*,l.name laboratory_name,l.branch_id,s.name section_name,c.name category_name FROM lab_tests t JOIN laboratories l ON l.id=t.laboratory_id LEFT JOIN lab_sections s ON s.id=t.section_id LEFT JOIN lab_test_categories c ON c.id=t.category_id WHERE t.id=:id AND t.deleted_at IS NULL',
+    'SELECT t.*,l.name laboratory_name,l.branch_id,ri.price_review_required,ri.source_row_number,ri.source_document,s.name section_name,c.name category_name FROM lab_tests t JOIN laboratories l ON l.id=t.laboratory_id LEFT JOIN lab_test_rate_imports ri ON ri.test_id=t.id LEFT JOIN lab_sections s ON s.id=t.section_id LEFT JOIN lab_test_categories c ON c.id=t.category_id WHERE t.id=:id AND t.deleted_at IS NULL',
     { id:testId }
   );
   if (!test) return null;
