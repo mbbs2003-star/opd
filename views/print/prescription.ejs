@@ -18,7 +18,8 @@
     [prescription.pregnancy_status, prescription.lmp_date, prescription.gravida, prescription.para, prescription.abortions,
      prescription.gestational_age_weeks, prescription.gestational_age_days, prescription.estimated_due_date, prescription.obstetric_notes]
       .some(v => v !== null && v !== undefined && String(v).trim() !== '');
-  const hasVitals = [prescription.bp, prescription.pulse, prescription.temperature, prescription.spo2, prescription.weight_kg, prescription.height_cm, prescription.respiratory_rate]
+  // BP and weight are promoted to the patient details band below the pre-printed letterhead.
+  const hasVitals = [prescription.pulse, prescription.temperature, prescription.spo2, prescription.height_cm, prescription.respiratory_rate]
     .some(v => v !== null && v !== undefined && String(v).trim() !== '');
   const hasFindings = Boolean(String(prescription.clinical_notes || '').trim());
   const hasComplaint = Boolean(String(prescription.complaints || '').trim());
@@ -34,9 +35,27 @@
   <div class="rx-preprinted-letterhead-space" aria-label="Reserved space for pre-printed hospital letterhead"></div>
 
   <div class="rx-patient-bar">
-    <div><strong>Patient Name: <%= prescription.patient_name %></strong><span><%= prescription.age_years || '—' %> yrs</span><span><%= prescription.gender || '—' %></span></div>
-    <div><span>Health ID: <strong><%= prescription.health_id %></strong></span><% if (prescription.mobile) { %><span>Mob: <%= prescription.mobile %></span><% } %></div>
-    <div><span>Date/Time: <strong><%= formatDateTime(prescription.created_at) %></strong></span><span>Rx: <strong><%= prescription.prescription_code %></strong></span></div>
+    <div class="rx-patient-identity">
+      <strong>Patient: <%= prescription.patient_name %></strong>
+      <span><b>Age / Gender:</b> <%= prescription.age_years || '—' %> yrs / <%= prescription.gender || '—' %></span>
+      <span><b>Health ID:</b> <%= prescription.health_id %></span>
+      <% if (prescription.mobile) { %><span><b>Mobile:</b> <%= prescription.mobile %></span><% } %>
+      <% if (prescription.address) { %><span class="rx-patient-address"><b>Address:</b> <%= prescription.address %></span><% } %>
+    </div>
+    <div class="rx-patient-referral-vitals">
+      <% if (prescription.referral_code) { %>
+        <span><b>Referral Code:</b> <strong><%= prescription.referral_code %></strong></span>
+        <% if (prescription.referral_provider_name) { %><span><b>Referred By:</b> <%= prescription.referral_provider_name %></span><% } %>
+      <% } %>
+      <% if (prescription.weight_kg !== null && prescription.weight_kg !== undefined && String(prescription.weight_kg).trim() !== '') { %>
+        <span><b>Weight:</b> <strong><%= prescription.weight_kg %> kg</strong></span>
+      <% } %>
+      <% if (prescription.bp) { %><span><b>BP:</b> <strong><%= prescription.bp %></strong></span><% } %>
+    </div>
+    <div class="rx-patient-date">
+      <span><b>Date:</b> <strong><%= formatDateTime(prescription.created_at) %></strong></span>
+      <span><b>Prescription No.:</b> <strong><%= prescription.prescription_code %></strong></span>
+    </div>
     <% if (barcodeDataUri && prescription.health_id) { %>
       <div class="rx-health-barcode" aria-label="Patient Health ID barcode">
         <img src="<%= barcodeDataUri %>" alt="Health ID barcode">
