@@ -20,304 +20,600 @@ INSERT INTO lab_tests
   (laboratory_id,section_id,category_id,code,name,test_type,tat_minutes,price,is_active)
 SELECT l.id,s.id,c.id,CONCAT('MEDIPOINT-',LPAD(x.row_no,4,'0')),x.test_name,'LAB',1440,x.amount,1
 FROM (
-  SELECT (1,'20-Minute Whole Blood Clotting Test (20WBCT)',150.00)
-  UNION ALL SELECT (2,'24-Hour Urine Protein Examination',600.00)
-  UNION ALL SELECT (3,'24 hrs Urine -Protein',600.00)
-  UNION ALL SELECT (4,'ABSOLUTE EOSINOPHIL COUNT (AEC)',300.00)
-  UNION ALL SELECT (5,'Absolute Neutrophil Count (ANC )',300.00)
-  UNION ALL SELECT (6,'AFB',250.00)
-  UNION ALL SELECT (7,'AFP',900.00)
-  UNION ALL SELECT (8,'A/G Ratio',300.00)
-  UNION ALL SELECT (9,'Allergy Profile',2300.00)
-  UNION ALL SELECT (10,'Allergy profile inhalation',2300.00)
-  UNION ALL SELECT (11,'AMH',2300.00)
-  UNION ALL SELECT (12,'ANA HEp2 -IFA',0.00)
-  UNION ALL SELECT (13,'ANA IFA',1300.00)
-  UNION ALL SELECT (14,'ANA Profile',5500.00)
-  UNION ALL SELECT (15,'Angiotensin Converting Enzyme (ACE)***',800.00)
-  UNION ALL SELECT (16,'ANTI CARDIOLIPIN ANTIBODY Igg + Igm',1000.00)
-  UNION ALL SELECT (17,'Anti - CCP',1500.00)
-  UNION ALL SELECT (18,'Anti-DS DNA Antibody (IFA)',1300.00)
-  UNION ALL SELECT (19,'ANTI-HAV (IgG & IgM) ANTIBODY',2000.00)
-  UNION ALL SELECT (20,'Anti HAV IgM',1000.00)
-  UNION ALL SELECT (21,'Anti-HBc',1300.00)
-  UNION ALL SELECT (22,'Anti-HBe',1300.00)
-  UNION ALL SELECT (23,'Anti-HCV (Ab)',600.00)
-  UNION ALL SELECT (24,'Anti Nuclear Antibody (ANA)',800.00)
-  UNION ALL SELECT (25,'Antinuclear Antibody (ANA) ( ELISA )',800.00)
-  UNION ALL SELECT (26,'Anti-Phospholipid Antibody (APLA)',1700.00)
-  UNION ALL SELECT (27,'Anti TPO',1400.00)
-  UNION ALL SELECT (28,'APLA PROFILE (CLOT +SODIUM CITRATE)',5000.00)
-  UNION ALL SELECT (29,'APTT',400.00)
-  UNION ALL SELECT (30,'Ascitic Fluid Examination',500.00)
-  UNION ALL SELECT (31,'ASO Titer',500.00)
-  UNION ALL SELECT (32,'Aspergillus IgM Antibody',2800.00)
-  UNION ALL SELECT (33,'B2 GLYCOPROTEIN IgM & Igg',1500.00)
-  UNION ALL SELECT (34,'Band forms',0.00)
-  UNION ALL SELECT (35,'Basic Full Body Checkup',0.00)
-  UNION ALL SELECT (36,'Beta hCG',900.00)
-  UNION ALL SELECT (37,'B-Galactomannan (Aspergillus Antigen)',4000.00)
-  UNION ALL SELECT (38,'BILIRUBIN (TOTAL, DIRECT & INDIRECT)',300.00)
-  UNION ALL SELECT (39,'Blasts',0.00)
-  UNION ALL SELECT (40,'Blood C/S',1000.00)
-  UNION ALL SELECT (41,'BLOOD GROUP',60.00)
-  UNION ALL SELECT (42,'Blood R/E ( HB% ,TC ,DC , ESR )',250.00)
-  UNION ALL SELECT (43,'Blood R/E ( HB% ,TLC ,DLC )',200.00)
-  UNION ALL SELECT (44,'BLOOD SUGAR (FBS & PPBS)',100.00)
-  UNION ALL SELECT (45,'Blood Sugar PP',50.00)
-  UNION ALL SELECT (46,'BLOOD SUGAR (PP) ( 75 gm. Glucose intake)',50.00)
-  UNION ALL SELECT (47,'BT',60.00)
-  UNION ALL SELECT (48,'BT & CT',100.00)
-  UNION ALL SELECT (49,'BUN (Blood Urea Nitrogen)',250.00)
-  UNION ALL SELECT (50,'BUN / Creatinine Ratio',350.00)
-  UNION ALL SELECT (51,'C4',1300.00)
-  UNION ALL SELECT (52,'CA-125',1200.00)
-  UNION ALL SELECT (53,'CA 15-3',1000.00)
-  UNION ALL SELECT (54,'CA 19.9 - PANCREATIC CANCER MARKER',1500.00)
-  UNION ALL SELECT (55,'CA 242',1000.00)
-  UNION ALL SELECT (56,'CA 50',1000.00)
-  UNION ALL SELECT (57,'CA 72-4',1100.00)
-  UNION ALL SELECT (58,'Calcitonin',2000.00)
-  UNION ALL SELECT (59,'CBC WITH ESR',400.00)
-  UNION ALL SELECT (60,'CBC WITH PBS',450.00)
-  UNION ALL SELECT (61,'CBC WITH PS',600.00)
-  UNION ALL SELECT (62,'CEA',1000.00)
-  UNION ALL SELECT (63,'Chikungunya',100.00)
-  UNION ALL SELECT (64,'CK-MB',500.00)
-  UNION ALL SELECT (65,'COLPOSCOPY',1500.00)
-  UNION ALL SELECT (66,'Colposcopy with Cervical Biopsy',5000.00)
-  UNION ALL SELECT (67,'Complement C3 (C3)',1300.00)
-  UNION ALL SELECT (68,'Comprehensive Urea & Creatinine Analysis',400.00)
-  UNION ALL SELECT (69,'C- PEPTIDE',1200.00)
-  UNION ALL SELECT (70,'CPK',600.00)
-  UNION ALL SELECT (71,'CPK-MB',500.00)
-  UNION ALL SELECT (72,'CRP (Quantitative)',500.00)
-  UNION ALL SELECT (73,'CSF Fluid Examination',600.00)
-  UNION ALL SELECT (74,'CT',60.00)
-  UNION ALL SELECT (75,'Culture and Sensitivity',500.00)
-  UNION ALL SELECT (76,'D-Dimer',1500.00)
-  UNION ALL SELECT (77,'DENGUE FEVER ANTIBODIES, IgG & IgM, SERUM (ELISA)',900.00)
-  UNION ALL SELECT (78,'Dengue NS1 Antigen (ELISA)',900.00)
-  UNION ALL SELECT (79,'DHEA',4000.00)
-  UNION ALL SELECT (80,'Differential Leukocyte Count (Absolute count)',150.00)
-  UNION ALL SELECT (81,'Direct Coomb''s Test',400.00)
-  UNION ALL SELECT (82,'DLC',100.00)
-  UNION ALL SELECT (83,'Drain Tip C/S',500.00)
-  UNION ALL SELECT (84,'Dual Marker **',2500.00)
-  UNION ALL SELECT (85,'DUAL MARKER TEST',2500.00)
-  UNION ALL SELECT (86,'Echinococcus/ Hydatid Serology',2500.00)
-  UNION ALL SELECT (87,'eGFR (Estimated Glomerular Filtration Rate)',500.00)
-  UNION ALL SELECT (88,'ELECTROLYTES ( Na+,K+)',400.00)
-  UNION ALL SELECT (89,'ELECTROLYTES ( NA+ , K+ ,CL-)',500.00)
-  UNION ALL SELECT (90,'Electrolytes Panel',700.00)
-  UNION ALL SELECT (91,'ESR (Westergren)',100.00)
-  UNION ALL SELECT (92,'ESR (Wintrobe)',50.00)
-  UNION ALL SELECT (93,'Estradiol ( e2)',1050.00)
-  UNION ALL SELECT (94,'Fasting Blood Sugar',50.00)
-  UNION ALL SELECT (95,'Ferritin',800.00)
-  UNION ALL SELECT (96,'Fluid C/S',700.00)
-  UNION ALL SELECT (97,'FNAC',1500.00)
-  UNION ALL SELECT (98,'Free ß - Subunit of ß - HCG',0.00)
-  UNION ALL SELECT (99,'FSH',600.00)
-  UNION ALL SELECT (100,'FSH ,LH ,Prolactin, AMH',0.00)
-  UNION ALL SELECT (101,'FT3',400.00)
-  UNION ALL SELECT (102,'FT4',500.00)
-  UNION ALL SELECT (103,'Fungai Stain',500.00)
-  UNION ALL SELECT (104,'Fungal scraping smear',550.00)
-  UNION ALL SELECT (105,'Fungal Stain',501.00)
-  UNION ALL SELECT (106,'G6PD',900.00)
-  UNION ALL SELECT (107,'GFR (Estimated Glomerular Filtration Rate)',300.00)
-  UNION ALL SELECT (108,'GGT',450.00)
-  UNION ALL SELECT (109,'Globulin',200.00)
-  UNION ALL SELECT (110,'Gram''s Stain',300.00)
-  UNION ALL SELECT (111,'GTT',250.00)
-  UNION ALL SELECT (112,'H-ALB',800.00)
-  UNION ALL SELECT (113,'HAV IgM',1000.00)
-  UNION ALL SELECT (114,'HbA1c',500.00)
-  UNION ALL SELECT (115,'HBeAg ((QUANTITIVE)',1300.00)
-  UNION ALL SELECT (116,'HBsAg (ELFA )',800.00)
-  UNION ALL SELECT (117,'HBsAg (Hepatitis B Surface Antigen)',0.00)
-  UNION ALL SELECT (118,'HBs Antigen (Australia Antigen) Quantitative',800.00)
-  UNION ALL SELECT (119,'HB, TLC, DLC, ESR',200.00)
-  UNION ALL SELECT (120,'HBV DNA QUANTITATIVE (Taqman) REAL TIME PCR (EDTA & CLOTE)',6000.00)
-  UNION ALL SELECT (121,'HBV DNA QUANTITATIVE ( VIRAL LOAD ) PCR(EDTA & CLOTE) (',6300.00)
-  UNION ALL SELECT (122,'HBV DNA Viral Load – Quantitative (Real-Time PCR)',3500.00)
-  UNION ALL SELECT (123,'Hct',150.00)
-  UNION ALL SELECT (124,'HDL Cholesterol',300.00)
-  UNION ALL SELECT (125,'Hemoglobin',80.00)
-  UNION ALL SELECT (126,'HIV 1 & 2 Antigen/Antibody (p24)',800.00)
-  UNION ALL SELECT (127,'HLA B27 (EDTA )',2200.00)
-  UNION ALL SELECT (128,'HLA-B-27 (EDTA)',2300.00)
-  UNION ALL SELECT (129,'HOMA-IR HOMA-IR (Beta Cell Function, and Insulin Sensitivity )',1250.00)
-  UNION ALL SELECT (130,'HOMOCYSTEINE(CLOT)',1500.00)
-  UNION ALL SELECT (131,'HPLC ( EDTA)',1350.00)
-  UNION ALL SELECT (132,'IgE ( CLOT)',700.00)
-  UNION ALL SELECT (133,'Indirect Coomb''s Test (CLOT)',700.00)
-  UNION ALL SELECT (134,'Inhibin-B',2400.00)
-  UNION ALL SELECT (135,'Insulin Growth Factor - I (IGF-I)',4200.00)
-  UNION ALL SELECT (136,'Intact Parathyroid Hormone (iPTH)',2000.00)
-  UNION ALL SELECT (137,'Interpretation',0.00)
-  UNION ALL SELECT (138,'Iron',400.00)
-  UNION ALL SELECT (139,'Iron Studies',1700.00)
-  UNION ALL SELECT (140,'KARYOTYPE PERIPHERRAL BLOOD (SINGLE)',4300.00)
-  UNION ALL SELECT (141,'Kidney Function Test (KFT)',1400.00)
-  UNION ALL SELECT (142,'LDH',500.00)
-  UNION ALL SELECT (143,'LDL Cholesterol',250.00)
-  UNION ALL SELECT (144,'LDL / HDL',400.00)
-  UNION ALL SELECT (145,'LFT',700.00)
-  UNION ALL SELECT (146,'LH',600.00)
-  UNION ALL SELECT (147,'Lipase',500.00)
-  UNION ALL SELECT (148,'Lipid Profile',700.00)
-  UNION ALL SELECT (149,'Lithium (LI)',900.00)
-  UNION ALL SELECT (150,'LUPUS ANTICOAGULANT ( LA )',1600.00)
-  UNION ALL SELECT (151,'Magnesium',500.00)
-  UNION ALL SELECT (152,'Mantoux test',400.00)
-  UNION ALL SELECT (153,'MCH',150.00)
-  UNION ALL SELECT (154,'MCHC',150.00)
-  UNION ALL SELECT (155,'MCV',150.00)
-  UNION ALL SELECT (156,'Metamyelocytes',0.00)
-  UNION ALL SELECT (157,'MF',1000.00)
-  UNION ALL SELECT (158,'MOM (Free ß - Subunit of ß - HCG)',0.00)
-  UNION ALL SELECT (159,'MOM (Nuchal Translucency (NT))',0.00)
-  UNION ALL SELECT (160,'MOM (Pregnancy Associated Plasma Protein - A)',0.00)
-  UNION ALL SELECT (161,'MP (Card Test)',150.00)
-  UNION ALL SELECT (162,'MP (Microscopic)',150.00)
-  UNION ALL SELECT (163,'MPV',150.00)
-  UNION ALL SELECT (164,'Myelocytes',0.00)
-  UNION ALL SELECT (165,'Non-HDL cholesterol',150.00)
-  UNION ALL SELECT (166,'Non-invasive Prenatal Test (NIPT)******',10000.00)
-  UNION ALL SELECT (167,'N-TERMINAL PRO B-TYPE NATRIURETIC PEPTIDE (NT-proBNP)',5.00)
-  UNION ALL SELECT (168,'NT-pro BNP',1.00)
-  UNION ALL SELECT (169,'NT-PRO BNP',3300.00)
-  UNION ALL SELECT (170,'Nuchal Translucency (NT)',0.00)
-  UNION ALL SELECT (171,'Occult Blood, Stool',150.00)
-  UNION ALL SELECT (172,'PAP SMEAR',1100.00)
-  UNION ALL SELECT (173,'Platelet',1.00)
-  UNION ALL SELECT (174,'Platelet Count',150.00)
-  UNION ALL SELECT (175,'Pleural Fluid Examination',500.00)
-  UNION ALL SELECT (176,'Pregnancy Associated Plasma Protein - A',0.00)
-  UNION ALL SELECT (177,'Pregnancy Profile - 1',1900.00)
-  UNION ALL SELECT (178,'Pregnancy Profile - 2',2550.00)
-  UNION ALL SELECT (179,'Pregnancy Profile - 3',1350.00)
-  UNION ALL SELECT (180,'Preoperative',2200.00)
-  UNION ALL SELECT (181,'PROCALCITONIN',2500.00)
-  UNION ALL SELECT (182,'Products of Conception (POC) Karyotyping reflex to Fish ( 5 Probes ) (FISH)',5000.00)
-  UNION ALL SELECT (183,'PROGESTERONE',1300.00)
-  UNION ALL SELECT (184,'Promyelocytes',0.00)
-  UNION ALL SELECT (185,'PROSTATE SPECIFIC ANTIGEN (FREE )- FPSA',1200.00)
-  UNION ALL SELECT (186,'PROTEIN ELECTROPHORESIS BY SEBIA CAPILLARY',2.00)
-  UNION ALL SELECT (187,'PSA ( Prostatic Specific Antigen Total )',900.00)
-  UNION ALL SELECT (188,'P TIME WITH INR',350.00)
-  UNION ALL SELECT (189,'PUS FOR CULTURE AND SENSITIVITY (C/S)',500.00)
-  UNION ALL SELECT (190,'Quadruple Marker',3100.00)
-  UNION ALL SELECT (191,'RBC MORPHOLOGY-',1.00)
-  UNION ALL SELECT (192,'RBS',50.00)
-  UNION ALL SELECT (193,'Renal Function Test (RFT)',1400.00)
-  UNION ALL SELECT (194,'Report of Scraping Cytology',1500.00)
-  UNION ALL SELECT (195,'REPORT ON THE ESTIMATION OF DOUBLE MARKER WITH GRAPH',2500.00)
-  UNION ALL SELECT (196,'Reticulocyte Count',450.00)
-  UNION ALL SELECT (197,'RF (Quantitative)',450.00)
-  UNION ALL SELECT (198,'RK 39',2000.00)
-  UNION ALL SELECT (199,'Rubella IgG',1200.00)
-  UNION ALL SELECT (200,'Rubella IgG + IgM',1500.00)
-  UNION ALL SELECT (201,'Rubella IgM',1050.00)
-  UNION ALL SELECT (202,'Sample Collection Time',0.00)
-  UNION ALL SELECT (203,'Scrub Typhus IgG',1000.00)
-  UNION ALL SELECT (204,'Scrub Typhus IgM',1000.00)
-  UNION ALL SELECT (205,'Scrub Typhus IgM & IgG CARD',1000.00)
-  UNION ALL SELECT (206,'Semen Examination',400.00)
-  UNION ALL SELECT (207,'Serology HCV, HbsAg, HIV1/2 ,VDRL',1630.00)
-  UNION ALL SELECT (208,'SEROLOGY ( HIV, HBsAg , HCV )',1500.00)
-  UNION ALL SELECT (209,'Serum Albumin',150.00)
-  UNION ALL SELECT (210,'Serum Alkaline Phosphatase',200.00)
-  UNION ALL SELECT (211,'Serum Amylase',500.00)
-  UNION ALL SELECT (212,'Serum Bilirubin (Direct/Conjugated)',150.00)
-  UNION ALL SELECT (213,'Serum Bilirubin (Indirect/Unconjugated)',100.00)
-  UNION ALL SELECT (214,'Serum Bilirubin (Total)',150.00)
-  UNION ALL SELECT (215,'Serum Calcium',300.00)
-  UNION ALL SELECT (216,'Serum Chloride',200.00)
-  UNION ALL SELECT (217,'SERUM CORTISOL (Test Conducted Using CLIA Technology )',1000.00)
-  UNION ALL SELECT (218,'Serum Creatinine',150.00)
-  UNION ALL SELECT (219,'Serum Electrolyte',400.00)
-  UNION ALL SELECT (220,'Serum Phosphorus',520.00)
-  UNION ALL SELECT (221,'Serum Potassium',300.00)
-  UNION ALL SELECT (222,'Serum Prolactin',600.00)
-  UNION ALL SELECT (223,'Serum Protein',200.00)
-  UNION ALL SELECT (224,'Serum protein electrophoresis',1400.00)
-  UNION ALL SELECT (225,'Serum Sodium',250.00)
-  UNION ALL SELECT (226,'Serum Sodium & Potassium',400.00)
-  UNION ALL SELECT (227,'Serum Urea',150.00)
-  UNION ALL SELECT (228,'Serum Urea and Creatinine',300.00)
-  UNION ALL SELECT (229,'SGOT',150.00)
-  UNION ALL SELECT (230,'SGPT',150.00)
-  UNION ALL SELECT (231,'Skin smear for AFB',600.00)
-  UNION ALL SELECT (232,'Skin test for Leprosy',550.00)
-  UNION ALL SELECT (233,'small biopsy tissue from cervical growth.',1200.00)
-  UNION ALL SELECT (234,'SPUTUM CULTURE AND SENSITIVITY TEST',500.00)
-  UNION ALL SELECT (235,'Stool C/S',550.00)
-  UNION ALL SELECT (236,'Stool for Reducing Substance',250.00)
-  UNION ALL SELECT (237,'Stool reducing substances',200.00)
-  UNION ALL SELECT (238,'Stool Routine Examination',150.00)
-  UNION ALL SELECT (239,'Swab C/S',600.00)
-  UNION ALL SELECT (240,'T3',250.00)
-  UNION ALL SELECT (241,'TB Gold (Heparin Vial (Green Top)',3500.00)
-  UNION ALL SELECT (242,'Testosterone Free',1100.00)
-  UNION ALL SELECT (243,'Testosterone Total',1000.00)
-  UNION ALL SELECT (244,'TG / HDL',400.00)
-  UNION ALL SELECT (245,'Throat C/S',550.00)
-  UNION ALL SELECT (246,'Thyroglobulin Antibody (TgAb)',2000.00)
-  UNION ALL SELECT (247,'Thyroglobulin (TG)',1800.00)
-  UNION ALL SELECT (248,'THYROIDE RECEPTOR ANTIBODY',2500.00)
-  UNION ALL SELECT (249,'THYROID PROFILE TSH, T4, T3',700.00)
-  UNION ALL SELECT (250,'THYROXINE (T4)',250.00)
-  UNION ALL SELECT (251,'TIBC',600.00)
-  UNION ALL SELECT (252,'TLC',150.00)
-  UNION ALL SELECT (253,'TLC DLC ESR',200.00)
-  UNION ALL SELECT (254,'Torch profile',2600.00)
-  UNION ALL SELECT (255,'Total Cholesterol',250.00)
-  UNION ALL SELECT (256,'Total Iron Binding Capacity',1500.00)
-  UNION ALL SELECT (257,'Total RBC Count',100.00)
-  UNION ALL SELECT (258,'TO WHOM IT MY CONCERN',1.00)
-  UNION ALL SELECT (259,'Toxo IgG',500.00)
-  UNION ALL SELECT (260,'Toxo IgM',500.00)
-  UNION ALL SELECT (261,'TPHA/TRPA',1200.00)
-  UNION ALL SELECT (262,'Transferrin Saturation',0.00)
-  UNION ALL SELECT (263,'Triglycerides',250.00)
-  UNION ALL SELECT (264,'TRIIODOTHYRONINE (T3)',250.00)
-  UNION ALL SELECT (265,'Triple Marker ***',2700.00)
-  UNION ALL SELECT (266,'Troponin I',1600.00)
-  UNION ALL SELECT (267,'TROPONIN T',1500.00)
-  UNION ALL SELECT (268,'TSH',0.00)
-  UNION ALL SELECT (269,'TSH(ELFA)',300.00)
-  UNION ALL SELECT (270,'Typhidot Antibodies',500.00)
-  UNION ALL SELECT (271,'TYPHI DOT IgG',500.00)
-  UNION ALL SELECT (272,'TYPHI DOT IgM',500.00)
-  UNION ALL SELECT (273,'UIBC - SERUM',1000.00)
-  UNION ALL SELECT (274,'UPT',100.00)
-  UNION ALL SELECT (275,'Urea / Creatinine Ratio',320.00)
-  UNION ALL SELECT (276,'Uric Acid',200.00)
-  UNION ALL SELECT (277,'URINE ALBUMIN CREATININE RATIO (ACR)',600.00)
-  UNION ALL SELECT (278,'URINE C/S',500.00)
-  UNION ALL SELECT (279,'Urine for creatinine',100.00)
-  UNION ALL SELECT (280,'Urine for Ketone',150.00)
-  UNION ALL SELECT (281,'Urine for Microalbumin',400.00)
-  UNION ALL SELECT (282,'Urine for Protein',300.00)
-  UNION ALL SELECT (283,'URINE PROTEIN TO CREATININE RATIO (UPCR)',700.00)
-  UNION ALL SELECT (284,'Urine Routine Examination',200.00)
-  UNION ALL SELECT (285,'Urine Sugar Fasting',50.00)
-  UNION ALL SELECT (286,'Urine Sugar PP',100.00)
-  UNION ALL SELECT (287,'Urine Sugar Random',100.00)
-  UNION ALL SELECT (288,'Vaginal Swab C/S',500.00)
-  UNION ALL SELECT (289,'VALPORIC ACID (SODIUM VALPROATE)',1000.00)
-  UNION ALL SELECT (290,'VDRL',150.00)
-  UNION ALL SELECT (291,'VITAMIN B12',1500.00)
-  UNION ALL SELECT (292,'VITAMIN D3 (25-OH VITAMIN D)',1400.00)
-  UNION ALL SELECT (293,'VLDL Cholesterol',200.00)
-  UNION ALL SELECT (294,'WBC Count',150.00)
-  UNION ALL SELECT (295,'WBC MORPHOLOGY-',1.00)
-  UNION ALL SELECT (296,'Widal (Slide Method).',200.00)
-  UNION ALL SELECT (297,'Zinc',1500.00)
-) x(row_no,test_name,amount)
+SELECT 1 AS row_no,'20-Minute Whole Blood Clotting Test (20WBCT)' AS test_name,150.00 AS amount
+UNION ALL
+SELECT 2 AS row_no,'24-Hour Urine Protein Examination' AS test_name,600.00 AS amount
+UNION ALL
+SELECT 3 AS row_no,'24 hrs Urine -Protein' AS test_name,600.00 AS amount
+UNION ALL
+SELECT 4 AS row_no,'ABSOLUTE EOSINOPHIL COUNT (AEC)' AS test_name,300.00 AS amount
+UNION ALL
+SELECT 5 AS row_no,'Absolute Neutrophil Count (ANC )' AS test_name,300.00 AS amount
+UNION ALL
+SELECT 6 AS row_no,'AFB' AS test_name,250.00 AS amount
+UNION ALL
+SELECT 7 AS row_no,'AFP' AS test_name,900.00 AS amount
+UNION ALL
+SELECT 8 AS row_no,'A/G Ratio' AS test_name,300.00 AS amount
+UNION ALL
+SELECT 9 AS row_no,'Allergy Profile' AS test_name,2300.00 AS amount
+UNION ALL
+SELECT 10 AS row_no,'Allergy profile inhalation' AS test_name,2300.00 AS amount
+UNION ALL
+SELECT 11 AS row_no,'AMH' AS test_name,2300.00 AS amount
+UNION ALL
+SELECT 12 AS row_no,'ANA HEp2 -IFA' AS test_name,0.00 AS amount
+UNION ALL
+SELECT 13 AS row_no,'ANA IFA' AS test_name,1300.00 AS amount
+UNION ALL
+SELECT 14 AS row_no,'ANA Profile' AS test_name,5500.00 AS amount
+UNION ALL
+SELECT 15 AS row_no,'Angiotensin Converting Enzyme (ACE)***' AS test_name,800.00 AS amount
+UNION ALL
+SELECT 16 AS row_no,'ANTI CARDIOLIPIN ANTIBODY Igg + Igm' AS test_name,1000.00 AS amount
+UNION ALL
+SELECT 17 AS row_no,'Anti - CCP' AS test_name,1500.00 AS amount
+UNION ALL
+SELECT 18 AS row_no,'Anti-DS DNA Antibody (IFA)' AS test_name,1300.00 AS amount
+UNION ALL
+SELECT 19 AS row_no,'ANTI-HAV (IgG & IgM) ANTIBODY' AS test_name,2000.00 AS amount
+UNION ALL
+SELECT 20 AS row_no,'Anti HAV IgM' AS test_name,1000.00 AS amount
+UNION ALL
+SELECT 21 AS row_no,'Anti-HBc' AS test_name,1300.00 AS amount
+UNION ALL
+SELECT 22 AS row_no,'Anti-HBe' AS test_name,1300.00 AS amount
+UNION ALL
+SELECT 23 AS row_no,'Anti-HCV (Ab)' AS test_name,600.00 AS amount
+UNION ALL
+SELECT 24 AS row_no,'Anti Nuclear Antibody (ANA)' AS test_name,800.00 AS amount
+UNION ALL
+SELECT 25 AS row_no,'Antinuclear Antibody (ANA) ( ELISA )' AS test_name,800.00 AS amount
+UNION ALL
+SELECT 26 AS row_no,'Anti-Phospholipid Antibody (APLA)' AS test_name,1700.00 AS amount
+UNION ALL
+SELECT 27 AS row_no,'Anti TPO' AS test_name,1400.00 AS amount
+UNION ALL
+SELECT 28 AS row_no,'APLA PROFILE (CLOT +SODIUM CITRATE)' AS test_name,5000.00 AS amount
+UNION ALL
+SELECT 29 AS row_no,'APTT' AS test_name,400.00 AS amount
+UNION ALL
+SELECT 30 AS row_no,'Ascitic Fluid Examination' AS test_name,500.00 AS amount
+UNION ALL
+SELECT 31 AS row_no,'ASO Titer' AS test_name,500.00 AS amount
+UNION ALL
+SELECT 32 AS row_no,'Aspergillus IgM Antibody' AS test_name,2800.00 AS amount
+UNION ALL
+SELECT 33 AS row_no,'B2 GLYCOPROTEIN IgM & Igg' AS test_name,1500.00 AS amount
+UNION ALL
+SELECT 34 AS row_no,'Band forms' AS test_name,0.00 AS amount
+UNION ALL
+SELECT 35 AS row_no,'Basic Full Body Checkup' AS test_name,0.00 AS amount
+UNION ALL
+SELECT 36 AS row_no,'Beta hCG' AS test_name,900.00 AS amount
+UNION ALL
+SELECT 37 AS row_no,'B-Galactomannan (Aspergillus Antigen)' AS test_name,4000.00 AS amount
+UNION ALL
+SELECT 38 AS row_no,'BILIRUBIN (TOTAL, DIRECT & INDIRECT)' AS test_name,300.00 AS amount
+UNION ALL
+SELECT 39 AS row_no,'Blasts' AS test_name,0.00 AS amount
+UNION ALL
+SELECT 40 AS row_no,'Blood C/S' AS test_name,1000.00 AS amount
+UNION ALL
+SELECT 41 AS row_no,'BLOOD GROUP' AS test_name,60.00 AS amount
+UNION ALL
+SELECT 42 AS row_no,'Blood R/E ( HB% ,TC ,DC , ESR )' AS test_name,250.00 AS amount
+UNION ALL
+SELECT 43 AS row_no,'Blood R/E ( HB% ,TLC ,DLC )' AS test_name,200.00 AS amount
+UNION ALL
+SELECT 44 AS row_no,'BLOOD SUGAR (FBS & PPBS)' AS test_name,100.00 AS amount
+UNION ALL
+SELECT 45 AS row_no,'Blood Sugar PP' AS test_name,50.00 AS amount
+UNION ALL
+SELECT 46 AS row_no,'BLOOD SUGAR (PP) ( 75 gm. Glucose intake)' AS test_name,50.00 AS amount
+UNION ALL
+SELECT 47 AS row_no,'BT' AS test_name,60.00 AS amount
+UNION ALL
+SELECT 48 AS row_no,'BT & CT' AS test_name,100.00 AS amount
+UNION ALL
+SELECT 49 AS row_no,'BUN (Blood Urea Nitrogen)' AS test_name,250.00 AS amount
+UNION ALL
+SELECT 50 AS row_no,'BUN / Creatinine Ratio' AS test_name,350.00 AS amount
+UNION ALL
+SELECT 51 AS row_no,'C4' AS test_name,1300.00 AS amount
+UNION ALL
+SELECT 52 AS row_no,'CA-125' AS test_name,1200.00 AS amount
+UNION ALL
+SELECT 53 AS row_no,'CA 15-3' AS test_name,1000.00 AS amount
+UNION ALL
+SELECT 54 AS row_no,'CA 19.9 - PANCREATIC CANCER MARKER' AS test_name,1500.00 AS amount
+UNION ALL
+SELECT 55 AS row_no,'CA 242' AS test_name,1000.00 AS amount
+UNION ALL
+SELECT 56 AS row_no,'CA 50' AS test_name,1000.00 AS amount
+UNION ALL
+SELECT 57 AS row_no,'CA 72-4' AS test_name,1100.00 AS amount
+UNION ALL
+SELECT 58 AS row_no,'Calcitonin' AS test_name,2000.00 AS amount
+UNION ALL
+SELECT 59 AS row_no,'CBC WITH ESR' AS test_name,400.00 AS amount
+UNION ALL
+SELECT 60 AS row_no,'CBC WITH PBS' AS test_name,450.00 AS amount
+UNION ALL
+SELECT 61 AS row_no,'CBC WITH PS' AS test_name,600.00 AS amount
+UNION ALL
+SELECT 62 AS row_no,'CEA' AS test_name,1000.00 AS amount
+UNION ALL
+SELECT 63 AS row_no,'Chikungunya' AS test_name,100.00 AS amount
+UNION ALL
+SELECT 64 AS row_no,'CK-MB' AS test_name,500.00 AS amount
+UNION ALL
+SELECT 65 AS row_no,'COLPOSCOPY' AS test_name,1500.00 AS amount
+UNION ALL
+SELECT 66 AS row_no,'Colposcopy with Cervical Biopsy' AS test_name,5000.00 AS amount
+UNION ALL
+SELECT 67 AS row_no,'Complement C3 (C3)' AS test_name,1300.00 AS amount
+UNION ALL
+SELECT 68 AS row_no,'Comprehensive Urea & Creatinine Analysis' AS test_name,400.00 AS amount
+UNION ALL
+SELECT 69 AS row_no,'C- PEPTIDE' AS test_name,1200.00 AS amount
+UNION ALL
+SELECT 70 AS row_no,'CPK' AS test_name,600.00 AS amount
+UNION ALL
+SELECT 71 AS row_no,'CPK-MB' AS test_name,500.00 AS amount
+UNION ALL
+SELECT 72 AS row_no,'CRP (Quantitative)' AS test_name,500.00 AS amount
+UNION ALL
+SELECT 73 AS row_no,'CSF Fluid Examination' AS test_name,600.00 AS amount
+UNION ALL
+SELECT 74 AS row_no,'CT' AS test_name,60.00 AS amount
+UNION ALL
+SELECT 75 AS row_no,'Culture and Sensitivity' AS test_name,500.00 AS amount
+UNION ALL
+SELECT 76 AS row_no,'D-Dimer' AS test_name,1500.00 AS amount
+UNION ALL
+SELECT 77 AS row_no,'DENGUE FEVER ANTIBODIES, IgG & IgM, SERUM (ELISA)' AS test_name,900.00 AS amount
+UNION ALL
+SELECT 78 AS row_no,'Dengue NS1 Antigen (ELISA)' AS test_name,900.00 AS amount
+UNION ALL
+SELECT 79 AS row_no,'DHEA' AS test_name,4000.00 AS amount
+UNION ALL
+SELECT 80 AS row_no,'Differential Leukocyte Count (Absolute count)' AS test_name,150.00 AS amount
+UNION ALL
+SELECT 81 AS row_no,'Direct Coomb''s Test' AS test_name,400.00 AS amount
+UNION ALL
+SELECT 82 AS row_no,'DLC' AS test_name,100.00 AS amount
+UNION ALL
+SELECT 83 AS row_no,'Drain Tip C/S' AS test_name,500.00 AS amount
+UNION ALL
+SELECT 84 AS row_no,'Dual Marker **' AS test_name,2500.00 AS amount
+UNION ALL
+SELECT 85 AS row_no,'DUAL MARKER TEST' AS test_name,2500.00 AS amount
+UNION ALL
+SELECT 86 AS row_no,'Echinococcus/ Hydatid Serology' AS test_name,2500.00 AS amount
+UNION ALL
+SELECT 87 AS row_no,'eGFR (Estimated Glomerular Filtration Rate)' AS test_name,500.00 AS amount
+UNION ALL
+SELECT 88 AS row_no,'ELECTROLYTES ( Na+,K+)' AS test_name,400.00 AS amount
+UNION ALL
+SELECT 89 AS row_no,'ELECTROLYTES ( NA+ , K+ ,CL-)' AS test_name,500.00 AS amount
+UNION ALL
+SELECT 90 AS row_no,'Electrolytes Panel' AS test_name,700.00 AS amount
+UNION ALL
+SELECT 91 AS row_no,'ESR (Westergren)' AS test_name,100.00 AS amount
+UNION ALL
+SELECT 92 AS row_no,'ESR (Wintrobe)' AS test_name,50.00 AS amount
+UNION ALL
+SELECT 93 AS row_no,'Estradiol ( e2)' AS test_name,1050.00 AS amount
+UNION ALL
+SELECT 94 AS row_no,'Fasting Blood Sugar' AS test_name,50.00 AS amount
+UNION ALL
+SELECT 95 AS row_no,'Ferritin' AS test_name,800.00 AS amount
+UNION ALL
+SELECT 96 AS row_no,'Fluid C/S' AS test_name,700.00 AS amount
+UNION ALL
+SELECT 97 AS row_no,'FNAC' AS test_name,1500.00 AS amount
+UNION ALL
+SELECT 98 AS row_no,'Free ß - Subunit of ß - HCG' AS test_name,0.00 AS amount
+UNION ALL
+SELECT 99 AS row_no,'FSH' AS test_name,600.00 AS amount
+UNION ALL
+SELECT 100 AS row_no,'FSH ,LH ,Prolactin, AMH' AS test_name,0.00 AS amount
+UNION ALL
+SELECT 101 AS row_no,'FT3' AS test_name,400.00 AS amount
+UNION ALL
+SELECT 102 AS row_no,'FT4' AS test_name,500.00 AS amount
+UNION ALL
+SELECT 103 AS row_no,'Fungai Stain' AS test_name,500.00 AS amount
+UNION ALL
+SELECT 104 AS row_no,'Fungal scraping smear' AS test_name,550.00 AS amount
+UNION ALL
+SELECT 105 AS row_no,'Fungal Stain' AS test_name,501.00 AS amount
+UNION ALL
+SELECT 106 AS row_no,'G6PD' AS test_name,900.00 AS amount
+UNION ALL
+SELECT 107 AS row_no,'GFR (Estimated Glomerular Filtration Rate)' AS test_name,300.00 AS amount
+UNION ALL
+SELECT 108 AS row_no,'GGT' AS test_name,450.00 AS amount
+UNION ALL
+SELECT 109 AS row_no,'Globulin' AS test_name,200.00 AS amount
+UNION ALL
+SELECT 110 AS row_no,'Gram''s Stain' AS test_name,300.00 AS amount
+UNION ALL
+SELECT 111 AS row_no,'GTT' AS test_name,250.00 AS amount
+UNION ALL
+SELECT 112 AS row_no,'H-ALB' AS test_name,800.00 AS amount
+UNION ALL
+SELECT 113 AS row_no,'HAV IgM' AS test_name,1000.00 AS amount
+UNION ALL
+SELECT 114 AS row_no,'HbA1c' AS test_name,500.00 AS amount
+UNION ALL
+SELECT 115 AS row_no,'HBeAg ((QUANTITIVE)' AS test_name,1300.00 AS amount
+UNION ALL
+SELECT 116 AS row_no,'HBsAg (ELFA )' AS test_name,800.00 AS amount
+UNION ALL
+SELECT 117 AS row_no,'HBsAg (Hepatitis B Surface Antigen)' AS test_name,0.00 AS amount
+UNION ALL
+SELECT 118 AS row_no,'HBs Antigen (Australia Antigen) Quantitative' AS test_name,800.00 AS amount
+UNION ALL
+SELECT 119 AS row_no,'HB, TLC, DLC, ESR' AS test_name,200.00 AS amount
+UNION ALL
+SELECT 120 AS row_no,'HBV DNA QUANTITATIVE (Taqman) REAL TIME PCR (EDTA & CLOTE)' AS test_name,6000.00 AS amount
+UNION ALL
+SELECT 121 AS row_no,'HBV DNA QUANTITATIVE ( VIRAL LOAD ) PCR(EDTA & CLOTE) (' AS test_name,6300.00 AS amount
+UNION ALL
+SELECT 122 AS row_no,'HBV DNA Viral Load – Quantitative (Real-Time PCR)' AS test_name,3500.00 AS amount
+UNION ALL
+SELECT 123 AS row_no,'Hct' AS test_name,150.00 AS amount
+UNION ALL
+SELECT 124 AS row_no,'HDL Cholesterol' AS test_name,300.00 AS amount
+UNION ALL
+SELECT 125 AS row_no,'Hemoglobin' AS test_name,80.00 AS amount
+UNION ALL
+SELECT 126 AS row_no,'HIV 1 & 2 Antigen/Antibody (p24)' AS test_name,800.00 AS amount
+UNION ALL
+SELECT 127 AS row_no,'HLA B27 (EDTA )' AS test_name,2200.00 AS amount
+UNION ALL
+SELECT 128 AS row_no,'HLA-B-27 (EDTA)' AS test_name,2300.00 AS amount
+UNION ALL
+SELECT 129 AS row_no,'HOMA-IR HOMA-IR (Beta Cell Function, and Insulin Sensitivity )' AS test_name,1250.00 AS amount
+UNION ALL
+SELECT 130 AS row_no,'HOMOCYSTEINE(CLOT)' AS test_name,1500.00 AS amount
+UNION ALL
+SELECT 131 AS row_no,'HPLC ( EDTA)' AS test_name,1350.00 AS amount
+UNION ALL
+SELECT 132 AS row_no,'IgE ( CLOT)' AS test_name,700.00 AS amount
+UNION ALL
+SELECT 133 AS row_no,'Indirect Coomb''s Test (CLOT)' AS test_name,700.00 AS amount
+UNION ALL
+SELECT 134 AS row_no,'Inhibin-B' AS test_name,2400.00 AS amount
+UNION ALL
+SELECT 135 AS row_no,'Insulin Growth Factor - I (IGF-I)' AS test_name,4200.00 AS amount
+UNION ALL
+SELECT 136 AS row_no,'Intact Parathyroid Hormone (iPTH)' AS test_name,2000.00 AS amount
+UNION ALL
+SELECT 137 AS row_no,'Interpretation' AS test_name,0.00 AS amount
+UNION ALL
+SELECT 138 AS row_no,'Iron' AS test_name,400.00 AS amount
+UNION ALL
+SELECT 139 AS row_no,'Iron Studies' AS test_name,1700.00 AS amount
+UNION ALL
+SELECT 140 AS row_no,'KARYOTYPE PERIPHERRAL BLOOD (SINGLE)' AS test_name,4300.00 AS amount
+UNION ALL
+SELECT 141 AS row_no,'Kidney Function Test (KFT)' AS test_name,1400.00 AS amount
+UNION ALL
+SELECT 142 AS row_no,'LDH' AS test_name,500.00 AS amount
+UNION ALL
+SELECT 143 AS row_no,'LDL Cholesterol' AS test_name,250.00 AS amount
+UNION ALL
+SELECT 144 AS row_no,'LDL / HDL' AS test_name,400.00 AS amount
+UNION ALL
+SELECT 145 AS row_no,'LFT' AS test_name,700.00 AS amount
+UNION ALL
+SELECT 146 AS row_no,'LH' AS test_name,600.00 AS amount
+UNION ALL
+SELECT 147 AS row_no,'Lipase' AS test_name,500.00 AS amount
+UNION ALL
+SELECT 148 AS row_no,'Lipid Profile' AS test_name,700.00 AS amount
+UNION ALL
+SELECT 149 AS row_no,'Lithium (LI)' AS test_name,900.00 AS amount
+UNION ALL
+SELECT 150 AS row_no,'LUPUS ANTICOAGULANT ( LA )' AS test_name,1600.00 AS amount
+UNION ALL
+SELECT 151 AS row_no,'Magnesium' AS test_name,500.00 AS amount
+UNION ALL
+SELECT 152 AS row_no,'Mantoux test' AS test_name,400.00 AS amount
+UNION ALL
+SELECT 153 AS row_no,'MCH' AS test_name,150.00 AS amount
+UNION ALL
+SELECT 154 AS row_no,'MCHC' AS test_name,150.00 AS amount
+UNION ALL
+SELECT 155 AS row_no,'MCV' AS test_name,150.00 AS amount
+UNION ALL
+SELECT 156 AS row_no,'Metamyelocytes' AS test_name,0.00 AS amount
+UNION ALL
+SELECT 157 AS row_no,'MF' AS test_name,1000.00 AS amount
+UNION ALL
+SELECT 158 AS row_no,'MOM (Free ß - Subunit of ß - HCG)' AS test_name,0.00 AS amount
+UNION ALL
+SELECT 159 AS row_no,'MOM (Nuchal Translucency (NT))' AS test_name,0.00 AS amount
+UNION ALL
+SELECT 160 AS row_no,'MOM (Pregnancy Associated Plasma Protein - A)' AS test_name,0.00 AS amount
+UNION ALL
+SELECT 161 AS row_no,'MP (Card Test)' AS test_name,150.00 AS amount
+UNION ALL
+SELECT 162 AS row_no,'MP (Microscopic)' AS test_name,150.00 AS amount
+UNION ALL
+SELECT 163 AS row_no,'MPV' AS test_name,150.00 AS amount
+UNION ALL
+SELECT 164 AS row_no,'Myelocytes' AS test_name,0.00 AS amount
+UNION ALL
+SELECT 165 AS row_no,'Non-HDL cholesterol' AS test_name,150.00 AS amount
+UNION ALL
+SELECT 166 AS row_no,'Non-invasive Prenatal Test (NIPT)******' AS test_name,10000.00 AS amount
+UNION ALL
+SELECT 167 AS row_no,'N-TERMINAL PRO B-TYPE NATRIURETIC PEPTIDE (NT-proBNP)' AS test_name,5.00 AS amount
+UNION ALL
+SELECT 168 AS row_no,'NT-pro BNP' AS test_name,1.00 AS amount
+UNION ALL
+SELECT 169 AS row_no,'NT-PRO BNP' AS test_name,3300.00 AS amount
+UNION ALL
+SELECT 170 AS row_no,'Nuchal Translucency (NT)' AS test_name,0.00 AS amount
+UNION ALL
+SELECT 171 AS row_no,'Occult Blood, Stool' AS test_name,150.00 AS amount
+UNION ALL
+SELECT 172 AS row_no,'PAP SMEAR' AS test_name,1100.00 AS amount
+UNION ALL
+SELECT 173 AS row_no,'Platelet' AS test_name,1.00 AS amount
+UNION ALL
+SELECT 174 AS row_no,'Platelet Count' AS test_name,150.00 AS amount
+UNION ALL
+SELECT 175 AS row_no,'Pleural Fluid Examination' AS test_name,500.00 AS amount
+UNION ALL
+SELECT 176 AS row_no,'Pregnancy Associated Plasma Protein - A' AS test_name,0.00 AS amount
+UNION ALL
+SELECT 177 AS row_no,'Pregnancy Profile - 1' AS test_name,1900.00 AS amount
+UNION ALL
+SELECT 178 AS row_no,'Pregnancy Profile - 2' AS test_name,2550.00 AS amount
+UNION ALL
+SELECT 179 AS row_no,'Pregnancy Profile - 3' AS test_name,1350.00 AS amount
+UNION ALL
+SELECT 180 AS row_no,'Preoperative' AS test_name,2200.00 AS amount
+UNION ALL
+SELECT 181 AS row_no,'PROCALCITONIN' AS test_name,2500.00 AS amount
+UNION ALL
+SELECT 182 AS row_no,'Products of Conception (POC) Karyotyping reflex to Fish ( 5 Probes ) (FISH)' AS test_name,5000.00 AS amount
+UNION ALL
+SELECT 183 AS row_no,'PROGESTERONE' AS test_name,1300.00 AS amount
+UNION ALL
+SELECT 184 AS row_no,'Promyelocytes' AS test_name,0.00 AS amount
+UNION ALL
+SELECT 185 AS row_no,'PROSTATE SPECIFIC ANTIGEN (FREE )- FPSA' AS test_name,1200.00 AS amount
+UNION ALL
+SELECT 186 AS row_no,'PROTEIN ELECTROPHORESIS BY SEBIA CAPILLARY' AS test_name,2.00 AS amount
+UNION ALL
+SELECT 187 AS row_no,'PSA ( Prostatic Specific Antigen Total )' AS test_name,900.00 AS amount
+UNION ALL
+SELECT 188 AS row_no,'P TIME WITH INR' AS test_name,350.00 AS amount
+UNION ALL
+SELECT 189 AS row_no,'PUS FOR CULTURE AND SENSITIVITY (C/S)' AS test_name,500.00 AS amount
+UNION ALL
+SELECT 190 AS row_no,'Quadruple Marker' AS test_name,3100.00 AS amount
+UNION ALL
+SELECT 191 AS row_no,'RBC MORPHOLOGY-' AS test_name,1.00 AS amount
+UNION ALL
+SELECT 192 AS row_no,'RBS' AS test_name,50.00 AS amount
+UNION ALL
+SELECT 193 AS row_no,'Renal Function Test (RFT)' AS test_name,1400.00 AS amount
+UNION ALL
+SELECT 194 AS row_no,'Report of Scraping Cytology' AS test_name,1500.00 AS amount
+UNION ALL
+SELECT 195 AS row_no,'REPORT ON THE ESTIMATION OF DOUBLE MARKER WITH GRAPH' AS test_name,2500.00 AS amount
+UNION ALL
+SELECT 196 AS row_no,'Reticulocyte Count' AS test_name,450.00 AS amount
+UNION ALL
+SELECT 197 AS row_no,'RF (Quantitative)' AS test_name,450.00 AS amount
+UNION ALL
+SELECT 198 AS row_no,'RK 39' AS test_name,2000.00 AS amount
+UNION ALL
+SELECT 199 AS row_no,'Rubella IgG' AS test_name,1200.00 AS amount
+UNION ALL
+SELECT 200 AS row_no,'Rubella IgG + IgM' AS test_name,1500.00 AS amount
+UNION ALL
+SELECT 201 AS row_no,'Rubella IgM' AS test_name,1050.00 AS amount
+UNION ALL
+SELECT 202 AS row_no,'Sample Collection Time' AS test_name,0.00 AS amount
+UNION ALL
+SELECT 203 AS row_no,'Scrub Typhus IgG' AS test_name,1000.00 AS amount
+UNION ALL
+SELECT 204 AS row_no,'Scrub Typhus IgM' AS test_name,1000.00 AS amount
+UNION ALL
+SELECT 205 AS row_no,'Scrub Typhus IgM & IgG CARD' AS test_name,1000.00 AS amount
+UNION ALL
+SELECT 206 AS row_no,'Semen Examination' AS test_name,400.00 AS amount
+UNION ALL
+SELECT 207 AS row_no,'Serology HCV, HbsAg, HIV1/2 ,VDRL' AS test_name,1630.00 AS amount
+UNION ALL
+SELECT 208 AS row_no,'SEROLOGY ( HIV, HBsAg , HCV )' AS test_name,1500.00 AS amount
+UNION ALL
+SELECT 209 AS row_no,'Serum Albumin' AS test_name,150.00 AS amount
+UNION ALL
+SELECT 210 AS row_no,'Serum Alkaline Phosphatase' AS test_name,200.00 AS amount
+UNION ALL
+SELECT 211 AS row_no,'Serum Amylase' AS test_name,500.00 AS amount
+UNION ALL
+SELECT 212 AS row_no,'Serum Bilirubin (Direct/Conjugated)' AS test_name,150.00 AS amount
+UNION ALL
+SELECT 213 AS row_no,'Serum Bilirubin (Indirect/Unconjugated)' AS test_name,100.00 AS amount
+UNION ALL
+SELECT 214 AS row_no,'Serum Bilirubin (Total)' AS test_name,150.00 AS amount
+UNION ALL
+SELECT 215 AS row_no,'Serum Calcium' AS test_name,300.00 AS amount
+UNION ALL
+SELECT 216 AS row_no,'Serum Chloride' AS test_name,200.00 AS amount
+UNION ALL
+SELECT 217 AS row_no,'SERUM CORTISOL (Test Conducted Using CLIA Technology )' AS test_name,1000.00 AS amount
+UNION ALL
+SELECT 218 AS row_no,'Serum Creatinine' AS test_name,150.00 AS amount
+UNION ALL
+SELECT 219 AS row_no,'Serum Electrolyte' AS test_name,400.00 AS amount
+UNION ALL
+SELECT 220 AS row_no,'Serum Phosphorus' AS test_name,520.00 AS amount
+UNION ALL
+SELECT 221 AS row_no,'Serum Potassium' AS test_name,300.00 AS amount
+UNION ALL
+SELECT 222 AS row_no,'Serum Prolactin' AS test_name,600.00 AS amount
+UNION ALL
+SELECT 223 AS row_no,'Serum Protein' AS test_name,200.00 AS amount
+UNION ALL
+SELECT 224 AS row_no,'Serum protein electrophoresis' AS test_name,1400.00 AS amount
+UNION ALL
+SELECT 225 AS row_no,'Serum Sodium' AS test_name,250.00 AS amount
+UNION ALL
+SELECT 226 AS row_no,'Serum Sodium & Potassium' AS test_name,400.00 AS amount
+UNION ALL
+SELECT 227 AS row_no,'Serum Urea' AS test_name,150.00 AS amount
+UNION ALL
+SELECT 228 AS row_no,'Serum Urea and Creatinine' AS test_name,300.00 AS amount
+UNION ALL
+SELECT 229 AS row_no,'SGOT' AS test_name,150.00 AS amount
+UNION ALL
+SELECT 230 AS row_no,'SGPT' AS test_name,150.00 AS amount
+UNION ALL
+SELECT 231 AS row_no,'Skin smear for AFB' AS test_name,600.00 AS amount
+UNION ALL
+SELECT 232 AS row_no,'Skin test for Leprosy' AS test_name,550.00 AS amount
+UNION ALL
+SELECT 233 AS row_no,'small biopsy tissue from cervical growth.' AS test_name,1200.00 AS amount
+UNION ALL
+SELECT 234 AS row_no,'SPUTUM CULTURE AND SENSITIVITY TEST' AS test_name,500.00 AS amount
+UNION ALL
+SELECT 235 AS row_no,'Stool C/S' AS test_name,550.00 AS amount
+UNION ALL
+SELECT 236 AS row_no,'Stool for Reducing Substance' AS test_name,250.00 AS amount
+UNION ALL
+SELECT 237 AS row_no,'Stool reducing substances' AS test_name,200.00 AS amount
+UNION ALL
+SELECT 238 AS row_no,'Stool Routine Examination' AS test_name,150.00 AS amount
+UNION ALL
+SELECT 239 AS row_no,'Swab C/S' AS test_name,600.00 AS amount
+UNION ALL
+SELECT 240 AS row_no,'T3' AS test_name,250.00 AS amount
+UNION ALL
+SELECT 241 AS row_no,'TB Gold (Heparin Vial (Green Top)' AS test_name,3500.00 AS amount
+UNION ALL
+SELECT 242 AS row_no,'Testosterone Free' AS test_name,1100.00 AS amount
+UNION ALL
+SELECT 243 AS row_no,'Testosterone Total' AS test_name,1000.00 AS amount
+UNION ALL
+SELECT 244 AS row_no,'TG / HDL' AS test_name,400.00 AS amount
+UNION ALL
+SELECT 245 AS row_no,'Throat C/S' AS test_name,550.00 AS amount
+UNION ALL
+SELECT 246 AS row_no,'Thyroglobulin Antibody (TgAb)' AS test_name,2000.00 AS amount
+UNION ALL
+SELECT 247 AS row_no,'Thyroglobulin (TG)' AS test_name,1800.00 AS amount
+UNION ALL
+SELECT 248 AS row_no,'THYROIDE RECEPTOR ANTIBODY' AS test_name,2500.00 AS amount
+UNION ALL
+SELECT 249 AS row_no,'THYROID PROFILE TSH, T4, T3' AS test_name,700.00 AS amount
+UNION ALL
+SELECT 250 AS row_no,'THYROXINE (T4)' AS test_name,250.00 AS amount
+UNION ALL
+SELECT 251 AS row_no,'TIBC' AS test_name,600.00 AS amount
+UNION ALL
+SELECT 252 AS row_no,'TLC' AS test_name,150.00 AS amount
+UNION ALL
+SELECT 253 AS row_no,'TLC DLC ESR' AS test_name,200.00 AS amount
+UNION ALL
+SELECT 254 AS row_no,'Torch profile' AS test_name,2600.00 AS amount
+UNION ALL
+SELECT 255 AS row_no,'Total Cholesterol' AS test_name,250.00 AS amount
+UNION ALL
+SELECT 256 AS row_no,'Total Iron Binding Capacity' AS test_name,1500.00 AS amount
+UNION ALL
+SELECT 257 AS row_no,'Total RBC Count' AS test_name,100.00 AS amount
+UNION ALL
+SELECT 258 AS row_no,'TO WHOM IT MY CONCERN' AS test_name,1.00 AS amount
+UNION ALL
+SELECT 259 AS row_no,'Toxo IgG' AS test_name,500.00 AS amount
+UNION ALL
+SELECT 260 AS row_no,'Toxo IgM' AS test_name,500.00 AS amount
+UNION ALL
+SELECT 261 AS row_no,'TPHA/TRPA' AS test_name,1200.00 AS amount
+UNION ALL
+SELECT 262 AS row_no,'Transferrin Saturation' AS test_name,0.00 AS amount
+UNION ALL
+SELECT 263 AS row_no,'Triglycerides' AS test_name,250.00 AS amount
+UNION ALL
+SELECT 264 AS row_no,'TRIIODOTHYRONINE (T3)' AS test_name,250.00 AS amount
+UNION ALL
+SELECT 265 AS row_no,'Triple Marker ***' AS test_name,2700.00 AS amount
+UNION ALL
+SELECT 266 AS row_no,'Troponin I' AS test_name,1600.00 AS amount
+UNION ALL
+SELECT 267 AS row_no,'TROPONIN T' AS test_name,1500.00 AS amount
+UNION ALL
+SELECT 268 AS row_no,'TSH' AS test_name,0.00 AS amount
+UNION ALL
+SELECT 269 AS row_no,'TSH(ELFA)' AS test_name,300.00 AS amount
+UNION ALL
+SELECT 270 AS row_no,'Typhidot Antibodies' AS test_name,500.00 AS amount
+UNION ALL
+SELECT 271 AS row_no,'TYPHI DOT IgG' AS test_name,500.00 AS amount
+UNION ALL
+SELECT 272 AS row_no,'TYPHI DOT IgM' AS test_name,500.00 AS amount
+UNION ALL
+SELECT 273 AS row_no,'UIBC - SERUM' AS test_name,1000.00 AS amount
+UNION ALL
+SELECT 274 AS row_no,'UPT' AS test_name,100.00 AS amount
+UNION ALL
+SELECT 275 AS row_no,'Urea / Creatinine Ratio' AS test_name,320.00 AS amount
+UNION ALL
+SELECT 276 AS row_no,'Uric Acid' AS test_name,200.00 AS amount
+UNION ALL
+SELECT 277 AS row_no,'URINE ALBUMIN CREATININE RATIO (ACR)' AS test_name,600.00 AS amount
+UNION ALL
+SELECT 278 AS row_no,'URINE C/S' AS test_name,500.00 AS amount
+UNION ALL
+SELECT 279 AS row_no,'Urine for creatinine' AS test_name,100.00 AS amount
+UNION ALL
+SELECT 280 AS row_no,'Urine for Ketone' AS test_name,150.00 AS amount
+UNION ALL
+SELECT 281 AS row_no,'Urine for Microalbumin' AS test_name,400.00 AS amount
+UNION ALL
+SELECT 282 AS row_no,'Urine for Protein' AS test_name,300.00 AS amount
+UNION ALL
+SELECT 283 AS row_no,'URINE PROTEIN TO CREATININE RATIO (UPCR)' AS test_name,700.00 AS amount
+UNION ALL
+SELECT 284 AS row_no,'Urine Routine Examination' AS test_name,200.00 AS amount
+UNION ALL
+SELECT 285 AS row_no,'Urine Sugar Fasting' AS test_name,50.00 AS amount
+UNION ALL
+SELECT 286 AS row_no,'Urine Sugar PP' AS test_name,100.00 AS amount
+UNION ALL
+SELECT 287 AS row_no,'Urine Sugar Random' AS test_name,100.00 AS amount
+UNION ALL
+SELECT 288 AS row_no,'Vaginal Swab C/S' AS test_name,500.00 AS amount
+UNION ALL
+SELECT 289 AS row_no,'VALPORIC ACID (SODIUM VALPROATE)' AS test_name,1000.00 AS amount
+UNION ALL
+SELECT 290 AS row_no,'VDRL' AS test_name,150.00 AS amount
+UNION ALL
+SELECT 291 AS row_no,'VITAMIN B12' AS test_name,1500.00 AS amount
+UNION ALL
+SELECT 292 AS row_no,'VITAMIN D3 (25-OH VITAMIN D)' AS test_name,1400.00 AS amount
+UNION ALL
+SELECT 293 AS row_no,'VLDL Cholesterol' AS test_name,200.00 AS amount
+UNION ALL
+SELECT 294 AS row_no,'WBC Count' AS test_name,150.00 AS amount
+UNION ALL
+SELECT 295 AS row_no,'WBC MORPHOLOGY-' AS test_name,1.00 AS amount
+UNION ALL
+SELECT 296 AS row_no,'Widal (Slide Method).' AS test_name,200.00 AS amount
+UNION ALL
+SELECT 297 AS row_no,'Zinc' AS test_name,1500.00 AS amount
+) x
 JOIN laboratories l ON l.code='CHB-LAB' AND l.is_active=1 AND l.deleted_at IS NULL
 JOIN lab_sections s ON s.laboratory_id=l.id AND s.code='IMP'
 JOIN lab_test_categories c ON c.laboratory_id=l.id AND c.code='IMP'
@@ -345,304 +641,600 @@ INSERT INTO lab_test_rate_imports
 SELECT t.id,'Lab Test Rate Chart (Chhayabithi Medipoint).pdf',x.row_no,x.test_name,x.amount,
        CASE WHEN x.amount<=5 THEN 1 ELSE 0 END
 FROM (
-  SELECT (1,'20-Minute Whole Blood Clotting Test (20WBCT)',150.00)
-  UNION ALL SELECT (2,'24-Hour Urine Protein Examination',600.00)
-  UNION ALL SELECT (3,'24 hrs Urine -Protein',600.00)
-  UNION ALL SELECT (4,'ABSOLUTE EOSINOPHIL COUNT (AEC)',300.00)
-  UNION ALL SELECT (5,'Absolute Neutrophil Count (ANC )',300.00)
-  UNION ALL SELECT (6,'AFB',250.00)
-  UNION ALL SELECT (7,'AFP',900.00)
-  UNION ALL SELECT (8,'A/G Ratio',300.00)
-  UNION ALL SELECT (9,'Allergy Profile',2300.00)
-  UNION ALL SELECT (10,'Allergy profile inhalation',2300.00)
-  UNION ALL SELECT (11,'AMH',2300.00)
-  UNION ALL SELECT (12,'ANA HEp2 -IFA',0.00)
-  UNION ALL SELECT (13,'ANA IFA',1300.00)
-  UNION ALL SELECT (14,'ANA Profile',5500.00)
-  UNION ALL SELECT (15,'Angiotensin Converting Enzyme (ACE)***',800.00)
-  UNION ALL SELECT (16,'ANTI CARDIOLIPIN ANTIBODY Igg + Igm',1000.00)
-  UNION ALL SELECT (17,'Anti - CCP',1500.00)
-  UNION ALL SELECT (18,'Anti-DS DNA Antibody (IFA)',1300.00)
-  UNION ALL SELECT (19,'ANTI-HAV (IgG & IgM) ANTIBODY',2000.00)
-  UNION ALL SELECT (20,'Anti HAV IgM',1000.00)
-  UNION ALL SELECT (21,'Anti-HBc',1300.00)
-  UNION ALL SELECT (22,'Anti-HBe',1300.00)
-  UNION ALL SELECT (23,'Anti-HCV (Ab)',600.00)
-  UNION ALL SELECT (24,'Anti Nuclear Antibody (ANA)',800.00)
-  UNION ALL SELECT (25,'Antinuclear Antibody (ANA) ( ELISA )',800.00)
-  UNION ALL SELECT (26,'Anti-Phospholipid Antibody (APLA)',1700.00)
-  UNION ALL SELECT (27,'Anti TPO',1400.00)
-  UNION ALL SELECT (28,'APLA PROFILE (CLOT +SODIUM CITRATE)',5000.00)
-  UNION ALL SELECT (29,'APTT',400.00)
-  UNION ALL SELECT (30,'Ascitic Fluid Examination',500.00)
-  UNION ALL SELECT (31,'ASO Titer',500.00)
-  UNION ALL SELECT (32,'Aspergillus IgM Antibody',2800.00)
-  UNION ALL SELECT (33,'B2 GLYCOPROTEIN IgM & Igg',1500.00)
-  UNION ALL SELECT (34,'Band forms',0.00)
-  UNION ALL SELECT (35,'Basic Full Body Checkup',0.00)
-  UNION ALL SELECT (36,'Beta hCG',900.00)
-  UNION ALL SELECT (37,'B-Galactomannan (Aspergillus Antigen)',4000.00)
-  UNION ALL SELECT (38,'BILIRUBIN (TOTAL, DIRECT & INDIRECT)',300.00)
-  UNION ALL SELECT (39,'Blasts',0.00)
-  UNION ALL SELECT (40,'Blood C/S',1000.00)
-  UNION ALL SELECT (41,'BLOOD GROUP',60.00)
-  UNION ALL SELECT (42,'Blood R/E ( HB% ,TC ,DC , ESR )',250.00)
-  UNION ALL SELECT (43,'Blood R/E ( HB% ,TLC ,DLC )',200.00)
-  UNION ALL SELECT (44,'BLOOD SUGAR (FBS & PPBS)',100.00)
-  UNION ALL SELECT (45,'Blood Sugar PP',50.00)
-  UNION ALL SELECT (46,'BLOOD SUGAR (PP) ( 75 gm. Glucose intake)',50.00)
-  UNION ALL SELECT (47,'BT',60.00)
-  UNION ALL SELECT (48,'BT & CT',100.00)
-  UNION ALL SELECT (49,'BUN (Blood Urea Nitrogen)',250.00)
-  UNION ALL SELECT (50,'BUN / Creatinine Ratio',350.00)
-  UNION ALL SELECT (51,'C4',1300.00)
-  UNION ALL SELECT (52,'CA-125',1200.00)
-  UNION ALL SELECT (53,'CA 15-3',1000.00)
-  UNION ALL SELECT (54,'CA 19.9 - PANCREATIC CANCER MARKER',1500.00)
-  UNION ALL SELECT (55,'CA 242',1000.00)
-  UNION ALL SELECT (56,'CA 50',1000.00)
-  UNION ALL SELECT (57,'CA 72-4',1100.00)
-  UNION ALL SELECT (58,'Calcitonin',2000.00)
-  UNION ALL SELECT (59,'CBC WITH ESR',400.00)
-  UNION ALL SELECT (60,'CBC WITH PBS',450.00)
-  UNION ALL SELECT (61,'CBC WITH PS',600.00)
-  UNION ALL SELECT (62,'CEA',1000.00)
-  UNION ALL SELECT (63,'Chikungunya',100.00)
-  UNION ALL SELECT (64,'CK-MB',500.00)
-  UNION ALL SELECT (65,'COLPOSCOPY',1500.00)
-  UNION ALL SELECT (66,'Colposcopy with Cervical Biopsy',5000.00)
-  UNION ALL SELECT (67,'Complement C3 (C3)',1300.00)
-  UNION ALL SELECT (68,'Comprehensive Urea & Creatinine Analysis',400.00)
-  UNION ALL SELECT (69,'C- PEPTIDE',1200.00)
-  UNION ALL SELECT (70,'CPK',600.00)
-  UNION ALL SELECT (71,'CPK-MB',500.00)
-  UNION ALL SELECT (72,'CRP (Quantitative)',500.00)
-  UNION ALL SELECT (73,'CSF Fluid Examination',600.00)
-  UNION ALL SELECT (74,'CT',60.00)
-  UNION ALL SELECT (75,'Culture and Sensitivity',500.00)
-  UNION ALL SELECT (76,'D-Dimer',1500.00)
-  UNION ALL SELECT (77,'DENGUE FEVER ANTIBODIES, IgG & IgM, SERUM (ELISA)',900.00)
-  UNION ALL SELECT (78,'Dengue NS1 Antigen (ELISA)',900.00)
-  UNION ALL SELECT (79,'DHEA',4000.00)
-  UNION ALL SELECT (80,'Differential Leukocyte Count (Absolute count)',150.00)
-  UNION ALL SELECT (81,'Direct Coomb''s Test',400.00)
-  UNION ALL SELECT (82,'DLC',100.00)
-  UNION ALL SELECT (83,'Drain Tip C/S',500.00)
-  UNION ALL SELECT (84,'Dual Marker **',2500.00)
-  UNION ALL SELECT (85,'DUAL MARKER TEST',2500.00)
-  UNION ALL SELECT (86,'Echinococcus/ Hydatid Serology',2500.00)
-  UNION ALL SELECT (87,'eGFR (Estimated Glomerular Filtration Rate)',500.00)
-  UNION ALL SELECT (88,'ELECTROLYTES ( Na+,K+)',400.00)
-  UNION ALL SELECT (89,'ELECTROLYTES ( NA+ , K+ ,CL-)',500.00)
-  UNION ALL SELECT (90,'Electrolytes Panel',700.00)
-  UNION ALL SELECT (91,'ESR (Westergren)',100.00)
-  UNION ALL SELECT (92,'ESR (Wintrobe)',50.00)
-  UNION ALL SELECT (93,'Estradiol ( e2)',1050.00)
-  UNION ALL SELECT (94,'Fasting Blood Sugar',50.00)
-  UNION ALL SELECT (95,'Ferritin',800.00)
-  UNION ALL SELECT (96,'Fluid C/S',700.00)
-  UNION ALL SELECT (97,'FNAC',1500.00)
-  UNION ALL SELECT (98,'Free ß - Subunit of ß - HCG',0.00)
-  UNION ALL SELECT (99,'FSH',600.00)
-  UNION ALL SELECT (100,'FSH ,LH ,Prolactin, AMH',0.00)
-  UNION ALL SELECT (101,'FT3',400.00)
-  UNION ALL SELECT (102,'FT4',500.00)
-  UNION ALL SELECT (103,'Fungai Stain',500.00)
-  UNION ALL SELECT (104,'Fungal scraping smear',550.00)
-  UNION ALL SELECT (105,'Fungal Stain',501.00)
-  UNION ALL SELECT (106,'G6PD',900.00)
-  UNION ALL SELECT (107,'GFR (Estimated Glomerular Filtration Rate)',300.00)
-  UNION ALL SELECT (108,'GGT',450.00)
-  UNION ALL SELECT (109,'Globulin',200.00)
-  UNION ALL SELECT (110,'Gram''s Stain',300.00)
-  UNION ALL SELECT (111,'GTT',250.00)
-  UNION ALL SELECT (112,'H-ALB',800.00)
-  UNION ALL SELECT (113,'HAV IgM',1000.00)
-  UNION ALL SELECT (114,'HbA1c',500.00)
-  UNION ALL SELECT (115,'HBeAg ((QUANTITIVE)',1300.00)
-  UNION ALL SELECT (116,'HBsAg (ELFA )',800.00)
-  UNION ALL SELECT (117,'HBsAg (Hepatitis B Surface Antigen)',0.00)
-  UNION ALL SELECT (118,'HBs Antigen (Australia Antigen) Quantitative',800.00)
-  UNION ALL SELECT (119,'HB, TLC, DLC, ESR',200.00)
-  UNION ALL SELECT (120,'HBV DNA QUANTITATIVE (Taqman) REAL TIME PCR (EDTA & CLOTE)',6000.00)
-  UNION ALL SELECT (121,'HBV DNA QUANTITATIVE ( VIRAL LOAD ) PCR(EDTA & CLOTE) (',6300.00)
-  UNION ALL SELECT (122,'HBV DNA Viral Load – Quantitative (Real-Time PCR)',3500.00)
-  UNION ALL SELECT (123,'Hct',150.00)
-  UNION ALL SELECT (124,'HDL Cholesterol',300.00)
-  UNION ALL SELECT (125,'Hemoglobin',80.00)
-  UNION ALL SELECT (126,'HIV 1 & 2 Antigen/Antibody (p24)',800.00)
-  UNION ALL SELECT (127,'HLA B27 (EDTA )',2200.00)
-  UNION ALL SELECT (128,'HLA-B-27 (EDTA)',2300.00)
-  UNION ALL SELECT (129,'HOMA-IR HOMA-IR (Beta Cell Function, and Insulin Sensitivity )',1250.00)
-  UNION ALL SELECT (130,'HOMOCYSTEINE(CLOT)',1500.00)
-  UNION ALL SELECT (131,'HPLC ( EDTA)',1350.00)
-  UNION ALL SELECT (132,'IgE ( CLOT)',700.00)
-  UNION ALL SELECT (133,'Indirect Coomb''s Test (CLOT)',700.00)
-  UNION ALL SELECT (134,'Inhibin-B',2400.00)
-  UNION ALL SELECT (135,'Insulin Growth Factor - I (IGF-I)',4200.00)
-  UNION ALL SELECT (136,'Intact Parathyroid Hormone (iPTH)',2000.00)
-  UNION ALL SELECT (137,'Interpretation',0.00)
-  UNION ALL SELECT (138,'Iron',400.00)
-  UNION ALL SELECT (139,'Iron Studies',1700.00)
-  UNION ALL SELECT (140,'KARYOTYPE PERIPHERRAL BLOOD (SINGLE)',4300.00)
-  UNION ALL SELECT (141,'Kidney Function Test (KFT)',1400.00)
-  UNION ALL SELECT (142,'LDH',500.00)
-  UNION ALL SELECT (143,'LDL Cholesterol',250.00)
-  UNION ALL SELECT (144,'LDL / HDL',400.00)
-  UNION ALL SELECT (145,'LFT',700.00)
-  UNION ALL SELECT (146,'LH',600.00)
-  UNION ALL SELECT (147,'Lipase',500.00)
-  UNION ALL SELECT (148,'Lipid Profile',700.00)
-  UNION ALL SELECT (149,'Lithium (LI)',900.00)
-  UNION ALL SELECT (150,'LUPUS ANTICOAGULANT ( LA )',1600.00)
-  UNION ALL SELECT (151,'Magnesium',500.00)
-  UNION ALL SELECT (152,'Mantoux test',400.00)
-  UNION ALL SELECT (153,'MCH',150.00)
-  UNION ALL SELECT (154,'MCHC',150.00)
-  UNION ALL SELECT (155,'MCV',150.00)
-  UNION ALL SELECT (156,'Metamyelocytes',0.00)
-  UNION ALL SELECT (157,'MF',1000.00)
-  UNION ALL SELECT (158,'MOM (Free ß - Subunit of ß - HCG)',0.00)
-  UNION ALL SELECT (159,'MOM (Nuchal Translucency (NT))',0.00)
-  UNION ALL SELECT (160,'MOM (Pregnancy Associated Plasma Protein - A)',0.00)
-  UNION ALL SELECT (161,'MP (Card Test)',150.00)
-  UNION ALL SELECT (162,'MP (Microscopic)',150.00)
-  UNION ALL SELECT (163,'MPV',150.00)
-  UNION ALL SELECT (164,'Myelocytes',0.00)
-  UNION ALL SELECT (165,'Non-HDL cholesterol',150.00)
-  UNION ALL SELECT (166,'Non-invasive Prenatal Test (NIPT)******',10000.00)
-  UNION ALL SELECT (167,'N-TERMINAL PRO B-TYPE NATRIURETIC PEPTIDE (NT-proBNP)',5.00)
-  UNION ALL SELECT (168,'NT-pro BNP',1.00)
-  UNION ALL SELECT (169,'NT-PRO BNP',3300.00)
-  UNION ALL SELECT (170,'Nuchal Translucency (NT)',0.00)
-  UNION ALL SELECT (171,'Occult Blood, Stool',150.00)
-  UNION ALL SELECT (172,'PAP SMEAR',1100.00)
-  UNION ALL SELECT (173,'Platelet',1.00)
-  UNION ALL SELECT (174,'Platelet Count',150.00)
-  UNION ALL SELECT (175,'Pleural Fluid Examination',500.00)
-  UNION ALL SELECT (176,'Pregnancy Associated Plasma Protein - A',0.00)
-  UNION ALL SELECT (177,'Pregnancy Profile - 1',1900.00)
-  UNION ALL SELECT (178,'Pregnancy Profile - 2',2550.00)
-  UNION ALL SELECT (179,'Pregnancy Profile - 3',1350.00)
-  UNION ALL SELECT (180,'Preoperative',2200.00)
-  UNION ALL SELECT (181,'PROCALCITONIN',2500.00)
-  UNION ALL SELECT (182,'Products of Conception (POC) Karyotyping reflex to Fish ( 5 Probes ) (FISH)',5000.00)
-  UNION ALL SELECT (183,'PROGESTERONE',1300.00)
-  UNION ALL SELECT (184,'Promyelocytes',0.00)
-  UNION ALL SELECT (185,'PROSTATE SPECIFIC ANTIGEN (FREE )- FPSA',1200.00)
-  UNION ALL SELECT (186,'PROTEIN ELECTROPHORESIS BY SEBIA CAPILLARY',2.00)
-  UNION ALL SELECT (187,'PSA ( Prostatic Specific Antigen Total )',900.00)
-  UNION ALL SELECT (188,'P TIME WITH INR',350.00)
-  UNION ALL SELECT (189,'PUS FOR CULTURE AND SENSITIVITY (C/S)',500.00)
-  UNION ALL SELECT (190,'Quadruple Marker',3100.00)
-  UNION ALL SELECT (191,'RBC MORPHOLOGY-',1.00)
-  UNION ALL SELECT (192,'RBS',50.00)
-  UNION ALL SELECT (193,'Renal Function Test (RFT)',1400.00)
-  UNION ALL SELECT (194,'Report of Scraping Cytology',1500.00)
-  UNION ALL SELECT (195,'REPORT ON THE ESTIMATION OF DOUBLE MARKER WITH GRAPH',2500.00)
-  UNION ALL SELECT (196,'Reticulocyte Count',450.00)
-  UNION ALL SELECT (197,'RF (Quantitative)',450.00)
-  UNION ALL SELECT (198,'RK 39',2000.00)
-  UNION ALL SELECT (199,'Rubella IgG',1200.00)
-  UNION ALL SELECT (200,'Rubella IgG + IgM',1500.00)
-  UNION ALL SELECT (201,'Rubella IgM',1050.00)
-  UNION ALL SELECT (202,'Sample Collection Time',0.00)
-  UNION ALL SELECT (203,'Scrub Typhus IgG',1000.00)
-  UNION ALL SELECT (204,'Scrub Typhus IgM',1000.00)
-  UNION ALL SELECT (205,'Scrub Typhus IgM & IgG CARD',1000.00)
-  UNION ALL SELECT (206,'Semen Examination',400.00)
-  UNION ALL SELECT (207,'Serology HCV, HbsAg, HIV1/2 ,VDRL',1630.00)
-  UNION ALL SELECT (208,'SEROLOGY ( HIV, HBsAg , HCV )',1500.00)
-  UNION ALL SELECT (209,'Serum Albumin',150.00)
-  UNION ALL SELECT (210,'Serum Alkaline Phosphatase',200.00)
-  UNION ALL SELECT (211,'Serum Amylase',500.00)
-  UNION ALL SELECT (212,'Serum Bilirubin (Direct/Conjugated)',150.00)
-  UNION ALL SELECT (213,'Serum Bilirubin (Indirect/Unconjugated)',100.00)
-  UNION ALL SELECT (214,'Serum Bilirubin (Total)',150.00)
-  UNION ALL SELECT (215,'Serum Calcium',300.00)
-  UNION ALL SELECT (216,'Serum Chloride',200.00)
-  UNION ALL SELECT (217,'SERUM CORTISOL (Test Conducted Using CLIA Technology )',1000.00)
-  UNION ALL SELECT (218,'Serum Creatinine',150.00)
-  UNION ALL SELECT (219,'Serum Electrolyte',400.00)
-  UNION ALL SELECT (220,'Serum Phosphorus',520.00)
-  UNION ALL SELECT (221,'Serum Potassium',300.00)
-  UNION ALL SELECT (222,'Serum Prolactin',600.00)
-  UNION ALL SELECT (223,'Serum Protein',200.00)
-  UNION ALL SELECT (224,'Serum protein electrophoresis',1400.00)
-  UNION ALL SELECT (225,'Serum Sodium',250.00)
-  UNION ALL SELECT (226,'Serum Sodium & Potassium',400.00)
-  UNION ALL SELECT (227,'Serum Urea',150.00)
-  UNION ALL SELECT (228,'Serum Urea and Creatinine',300.00)
-  UNION ALL SELECT (229,'SGOT',150.00)
-  UNION ALL SELECT (230,'SGPT',150.00)
-  UNION ALL SELECT (231,'Skin smear for AFB',600.00)
-  UNION ALL SELECT (232,'Skin test for Leprosy',550.00)
-  UNION ALL SELECT (233,'small biopsy tissue from cervical growth.',1200.00)
-  UNION ALL SELECT (234,'SPUTUM CULTURE AND SENSITIVITY TEST',500.00)
-  UNION ALL SELECT (235,'Stool C/S',550.00)
-  UNION ALL SELECT (236,'Stool for Reducing Substance',250.00)
-  UNION ALL SELECT (237,'Stool reducing substances',200.00)
-  UNION ALL SELECT (238,'Stool Routine Examination',150.00)
-  UNION ALL SELECT (239,'Swab C/S',600.00)
-  UNION ALL SELECT (240,'T3',250.00)
-  UNION ALL SELECT (241,'TB Gold (Heparin Vial (Green Top)',3500.00)
-  UNION ALL SELECT (242,'Testosterone Free',1100.00)
-  UNION ALL SELECT (243,'Testosterone Total',1000.00)
-  UNION ALL SELECT (244,'TG / HDL',400.00)
-  UNION ALL SELECT (245,'Throat C/S',550.00)
-  UNION ALL SELECT (246,'Thyroglobulin Antibody (TgAb)',2000.00)
-  UNION ALL SELECT (247,'Thyroglobulin (TG)',1800.00)
-  UNION ALL SELECT (248,'THYROIDE RECEPTOR ANTIBODY',2500.00)
-  UNION ALL SELECT (249,'THYROID PROFILE TSH, T4, T3',700.00)
-  UNION ALL SELECT (250,'THYROXINE (T4)',250.00)
-  UNION ALL SELECT (251,'TIBC',600.00)
-  UNION ALL SELECT (252,'TLC',150.00)
-  UNION ALL SELECT (253,'TLC DLC ESR',200.00)
-  UNION ALL SELECT (254,'Torch profile',2600.00)
-  UNION ALL SELECT (255,'Total Cholesterol',250.00)
-  UNION ALL SELECT (256,'Total Iron Binding Capacity',1500.00)
-  UNION ALL SELECT (257,'Total RBC Count',100.00)
-  UNION ALL SELECT (258,'TO WHOM IT MY CONCERN',1.00)
-  UNION ALL SELECT (259,'Toxo IgG',500.00)
-  UNION ALL SELECT (260,'Toxo IgM',500.00)
-  UNION ALL SELECT (261,'TPHA/TRPA',1200.00)
-  UNION ALL SELECT (262,'Transferrin Saturation',0.00)
-  UNION ALL SELECT (263,'Triglycerides',250.00)
-  UNION ALL SELECT (264,'TRIIODOTHYRONINE (T3)',250.00)
-  UNION ALL SELECT (265,'Triple Marker ***',2700.00)
-  UNION ALL SELECT (266,'Troponin I',1600.00)
-  UNION ALL SELECT (267,'TROPONIN T',1500.00)
-  UNION ALL SELECT (268,'TSH',0.00)
-  UNION ALL SELECT (269,'TSH(ELFA)',300.00)
-  UNION ALL SELECT (270,'Typhidot Antibodies',500.00)
-  UNION ALL SELECT (271,'TYPHI DOT IgG',500.00)
-  UNION ALL SELECT (272,'TYPHI DOT IgM',500.00)
-  UNION ALL SELECT (273,'UIBC - SERUM',1000.00)
-  UNION ALL SELECT (274,'UPT',100.00)
-  UNION ALL SELECT (275,'Urea / Creatinine Ratio',320.00)
-  UNION ALL SELECT (276,'Uric Acid',200.00)
-  UNION ALL SELECT (277,'URINE ALBUMIN CREATININE RATIO (ACR)',600.00)
-  UNION ALL SELECT (278,'URINE C/S',500.00)
-  UNION ALL SELECT (279,'Urine for creatinine',100.00)
-  UNION ALL SELECT (280,'Urine for Ketone',150.00)
-  UNION ALL SELECT (281,'Urine for Microalbumin',400.00)
-  UNION ALL SELECT (282,'Urine for Protein',300.00)
-  UNION ALL SELECT (283,'URINE PROTEIN TO CREATININE RATIO (UPCR)',700.00)
-  UNION ALL SELECT (284,'Urine Routine Examination',200.00)
-  UNION ALL SELECT (285,'Urine Sugar Fasting',50.00)
-  UNION ALL SELECT (286,'Urine Sugar PP',100.00)
-  UNION ALL SELECT (287,'Urine Sugar Random',100.00)
-  UNION ALL SELECT (288,'Vaginal Swab C/S',500.00)
-  UNION ALL SELECT (289,'VALPORIC ACID (SODIUM VALPROATE)',1000.00)
-  UNION ALL SELECT (290,'VDRL',150.00)
-  UNION ALL SELECT (291,'VITAMIN B12',1500.00)
-  UNION ALL SELECT (292,'VITAMIN D3 (25-OH VITAMIN D)',1400.00)
-  UNION ALL SELECT (293,'VLDL Cholesterol',200.00)
-  UNION ALL SELECT (294,'WBC Count',150.00)
-  UNION ALL SELECT (295,'WBC MORPHOLOGY-',1.00)
-  UNION ALL SELECT (296,'Widal (Slide Method).',200.00)
-  UNION ALL SELECT (297,'Zinc',1500.00)
-) x(row_no,test_name,amount)
+SELECT 1 AS row_no,'20-Minute Whole Blood Clotting Test (20WBCT)' AS test_name,150.00 AS amount
+UNION ALL
+SELECT 2 AS row_no,'24-Hour Urine Protein Examination' AS test_name,600.00 AS amount
+UNION ALL
+SELECT 3 AS row_no,'24 hrs Urine -Protein' AS test_name,600.00 AS amount
+UNION ALL
+SELECT 4 AS row_no,'ABSOLUTE EOSINOPHIL COUNT (AEC)' AS test_name,300.00 AS amount
+UNION ALL
+SELECT 5 AS row_no,'Absolute Neutrophil Count (ANC )' AS test_name,300.00 AS amount
+UNION ALL
+SELECT 6 AS row_no,'AFB' AS test_name,250.00 AS amount
+UNION ALL
+SELECT 7 AS row_no,'AFP' AS test_name,900.00 AS amount
+UNION ALL
+SELECT 8 AS row_no,'A/G Ratio' AS test_name,300.00 AS amount
+UNION ALL
+SELECT 9 AS row_no,'Allergy Profile' AS test_name,2300.00 AS amount
+UNION ALL
+SELECT 10 AS row_no,'Allergy profile inhalation' AS test_name,2300.00 AS amount
+UNION ALL
+SELECT 11 AS row_no,'AMH' AS test_name,2300.00 AS amount
+UNION ALL
+SELECT 12 AS row_no,'ANA HEp2 -IFA' AS test_name,0.00 AS amount
+UNION ALL
+SELECT 13 AS row_no,'ANA IFA' AS test_name,1300.00 AS amount
+UNION ALL
+SELECT 14 AS row_no,'ANA Profile' AS test_name,5500.00 AS amount
+UNION ALL
+SELECT 15 AS row_no,'Angiotensin Converting Enzyme (ACE)***' AS test_name,800.00 AS amount
+UNION ALL
+SELECT 16 AS row_no,'ANTI CARDIOLIPIN ANTIBODY Igg + Igm' AS test_name,1000.00 AS amount
+UNION ALL
+SELECT 17 AS row_no,'Anti - CCP' AS test_name,1500.00 AS amount
+UNION ALL
+SELECT 18 AS row_no,'Anti-DS DNA Antibody (IFA)' AS test_name,1300.00 AS amount
+UNION ALL
+SELECT 19 AS row_no,'ANTI-HAV (IgG & IgM) ANTIBODY' AS test_name,2000.00 AS amount
+UNION ALL
+SELECT 20 AS row_no,'Anti HAV IgM' AS test_name,1000.00 AS amount
+UNION ALL
+SELECT 21 AS row_no,'Anti-HBc' AS test_name,1300.00 AS amount
+UNION ALL
+SELECT 22 AS row_no,'Anti-HBe' AS test_name,1300.00 AS amount
+UNION ALL
+SELECT 23 AS row_no,'Anti-HCV (Ab)' AS test_name,600.00 AS amount
+UNION ALL
+SELECT 24 AS row_no,'Anti Nuclear Antibody (ANA)' AS test_name,800.00 AS amount
+UNION ALL
+SELECT 25 AS row_no,'Antinuclear Antibody (ANA) ( ELISA )' AS test_name,800.00 AS amount
+UNION ALL
+SELECT 26 AS row_no,'Anti-Phospholipid Antibody (APLA)' AS test_name,1700.00 AS amount
+UNION ALL
+SELECT 27 AS row_no,'Anti TPO' AS test_name,1400.00 AS amount
+UNION ALL
+SELECT 28 AS row_no,'APLA PROFILE (CLOT +SODIUM CITRATE)' AS test_name,5000.00 AS amount
+UNION ALL
+SELECT 29 AS row_no,'APTT' AS test_name,400.00 AS amount
+UNION ALL
+SELECT 30 AS row_no,'Ascitic Fluid Examination' AS test_name,500.00 AS amount
+UNION ALL
+SELECT 31 AS row_no,'ASO Titer' AS test_name,500.00 AS amount
+UNION ALL
+SELECT 32 AS row_no,'Aspergillus IgM Antibody' AS test_name,2800.00 AS amount
+UNION ALL
+SELECT 33 AS row_no,'B2 GLYCOPROTEIN IgM & Igg' AS test_name,1500.00 AS amount
+UNION ALL
+SELECT 34 AS row_no,'Band forms' AS test_name,0.00 AS amount
+UNION ALL
+SELECT 35 AS row_no,'Basic Full Body Checkup' AS test_name,0.00 AS amount
+UNION ALL
+SELECT 36 AS row_no,'Beta hCG' AS test_name,900.00 AS amount
+UNION ALL
+SELECT 37 AS row_no,'B-Galactomannan (Aspergillus Antigen)' AS test_name,4000.00 AS amount
+UNION ALL
+SELECT 38 AS row_no,'BILIRUBIN (TOTAL, DIRECT & INDIRECT)' AS test_name,300.00 AS amount
+UNION ALL
+SELECT 39 AS row_no,'Blasts' AS test_name,0.00 AS amount
+UNION ALL
+SELECT 40 AS row_no,'Blood C/S' AS test_name,1000.00 AS amount
+UNION ALL
+SELECT 41 AS row_no,'BLOOD GROUP' AS test_name,60.00 AS amount
+UNION ALL
+SELECT 42 AS row_no,'Blood R/E ( HB% ,TC ,DC , ESR )' AS test_name,250.00 AS amount
+UNION ALL
+SELECT 43 AS row_no,'Blood R/E ( HB% ,TLC ,DLC )' AS test_name,200.00 AS amount
+UNION ALL
+SELECT 44 AS row_no,'BLOOD SUGAR (FBS & PPBS)' AS test_name,100.00 AS amount
+UNION ALL
+SELECT 45 AS row_no,'Blood Sugar PP' AS test_name,50.00 AS amount
+UNION ALL
+SELECT 46 AS row_no,'BLOOD SUGAR (PP) ( 75 gm. Glucose intake)' AS test_name,50.00 AS amount
+UNION ALL
+SELECT 47 AS row_no,'BT' AS test_name,60.00 AS amount
+UNION ALL
+SELECT 48 AS row_no,'BT & CT' AS test_name,100.00 AS amount
+UNION ALL
+SELECT 49 AS row_no,'BUN (Blood Urea Nitrogen)' AS test_name,250.00 AS amount
+UNION ALL
+SELECT 50 AS row_no,'BUN / Creatinine Ratio' AS test_name,350.00 AS amount
+UNION ALL
+SELECT 51 AS row_no,'C4' AS test_name,1300.00 AS amount
+UNION ALL
+SELECT 52 AS row_no,'CA-125' AS test_name,1200.00 AS amount
+UNION ALL
+SELECT 53 AS row_no,'CA 15-3' AS test_name,1000.00 AS amount
+UNION ALL
+SELECT 54 AS row_no,'CA 19.9 - PANCREATIC CANCER MARKER' AS test_name,1500.00 AS amount
+UNION ALL
+SELECT 55 AS row_no,'CA 242' AS test_name,1000.00 AS amount
+UNION ALL
+SELECT 56 AS row_no,'CA 50' AS test_name,1000.00 AS amount
+UNION ALL
+SELECT 57 AS row_no,'CA 72-4' AS test_name,1100.00 AS amount
+UNION ALL
+SELECT 58 AS row_no,'Calcitonin' AS test_name,2000.00 AS amount
+UNION ALL
+SELECT 59 AS row_no,'CBC WITH ESR' AS test_name,400.00 AS amount
+UNION ALL
+SELECT 60 AS row_no,'CBC WITH PBS' AS test_name,450.00 AS amount
+UNION ALL
+SELECT 61 AS row_no,'CBC WITH PS' AS test_name,600.00 AS amount
+UNION ALL
+SELECT 62 AS row_no,'CEA' AS test_name,1000.00 AS amount
+UNION ALL
+SELECT 63 AS row_no,'Chikungunya' AS test_name,100.00 AS amount
+UNION ALL
+SELECT 64 AS row_no,'CK-MB' AS test_name,500.00 AS amount
+UNION ALL
+SELECT 65 AS row_no,'COLPOSCOPY' AS test_name,1500.00 AS amount
+UNION ALL
+SELECT 66 AS row_no,'Colposcopy with Cervical Biopsy' AS test_name,5000.00 AS amount
+UNION ALL
+SELECT 67 AS row_no,'Complement C3 (C3)' AS test_name,1300.00 AS amount
+UNION ALL
+SELECT 68 AS row_no,'Comprehensive Urea & Creatinine Analysis' AS test_name,400.00 AS amount
+UNION ALL
+SELECT 69 AS row_no,'C- PEPTIDE' AS test_name,1200.00 AS amount
+UNION ALL
+SELECT 70 AS row_no,'CPK' AS test_name,600.00 AS amount
+UNION ALL
+SELECT 71 AS row_no,'CPK-MB' AS test_name,500.00 AS amount
+UNION ALL
+SELECT 72 AS row_no,'CRP (Quantitative)' AS test_name,500.00 AS amount
+UNION ALL
+SELECT 73 AS row_no,'CSF Fluid Examination' AS test_name,600.00 AS amount
+UNION ALL
+SELECT 74 AS row_no,'CT' AS test_name,60.00 AS amount
+UNION ALL
+SELECT 75 AS row_no,'Culture and Sensitivity' AS test_name,500.00 AS amount
+UNION ALL
+SELECT 76 AS row_no,'D-Dimer' AS test_name,1500.00 AS amount
+UNION ALL
+SELECT 77 AS row_no,'DENGUE FEVER ANTIBODIES, IgG & IgM, SERUM (ELISA)' AS test_name,900.00 AS amount
+UNION ALL
+SELECT 78 AS row_no,'Dengue NS1 Antigen (ELISA)' AS test_name,900.00 AS amount
+UNION ALL
+SELECT 79 AS row_no,'DHEA' AS test_name,4000.00 AS amount
+UNION ALL
+SELECT 80 AS row_no,'Differential Leukocyte Count (Absolute count)' AS test_name,150.00 AS amount
+UNION ALL
+SELECT 81 AS row_no,'Direct Coomb''s Test' AS test_name,400.00 AS amount
+UNION ALL
+SELECT 82 AS row_no,'DLC' AS test_name,100.00 AS amount
+UNION ALL
+SELECT 83 AS row_no,'Drain Tip C/S' AS test_name,500.00 AS amount
+UNION ALL
+SELECT 84 AS row_no,'Dual Marker **' AS test_name,2500.00 AS amount
+UNION ALL
+SELECT 85 AS row_no,'DUAL MARKER TEST' AS test_name,2500.00 AS amount
+UNION ALL
+SELECT 86 AS row_no,'Echinococcus/ Hydatid Serology' AS test_name,2500.00 AS amount
+UNION ALL
+SELECT 87 AS row_no,'eGFR (Estimated Glomerular Filtration Rate)' AS test_name,500.00 AS amount
+UNION ALL
+SELECT 88 AS row_no,'ELECTROLYTES ( Na+,K+)' AS test_name,400.00 AS amount
+UNION ALL
+SELECT 89 AS row_no,'ELECTROLYTES ( NA+ , K+ ,CL-)' AS test_name,500.00 AS amount
+UNION ALL
+SELECT 90 AS row_no,'Electrolytes Panel' AS test_name,700.00 AS amount
+UNION ALL
+SELECT 91 AS row_no,'ESR (Westergren)' AS test_name,100.00 AS amount
+UNION ALL
+SELECT 92 AS row_no,'ESR (Wintrobe)' AS test_name,50.00 AS amount
+UNION ALL
+SELECT 93 AS row_no,'Estradiol ( e2)' AS test_name,1050.00 AS amount
+UNION ALL
+SELECT 94 AS row_no,'Fasting Blood Sugar' AS test_name,50.00 AS amount
+UNION ALL
+SELECT 95 AS row_no,'Ferritin' AS test_name,800.00 AS amount
+UNION ALL
+SELECT 96 AS row_no,'Fluid C/S' AS test_name,700.00 AS amount
+UNION ALL
+SELECT 97 AS row_no,'FNAC' AS test_name,1500.00 AS amount
+UNION ALL
+SELECT 98 AS row_no,'Free ß - Subunit of ß - HCG' AS test_name,0.00 AS amount
+UNION ALL
+SELECT 99 AS row_no,'FSH' AS test_name,600.00 AS amount
+UNION ALL
+SELECT 100 AS row_no,'FSH ,LH ,Prolactin, AMH' AS test_name,0.00 AS amount
+UNION ALL
+SELECT 101 AS row_no,'FT3' AS test_name,400.00 AS amount
+UNION ALL
+SELECT 102 AS row_no,'FT4' AS test_name,500.00 AS amount
+UNION ALL
+SELECT 103 AS row_no,'Fungai Stain' AS test_name,500.00 AS amount
+UNION ALL
+SELECT 104 AS row_no,'Fungal scraping smear' AS test_name,550.00 AS amount
+UNION ALL
+SELECT 105 AS row_no,'Fungal Stain' AS test_name,501.00 AS amount
+UNION ALL
+SELECT 106 AS row_no,'G6PD' AS test_name,900.00 AS amount
+UNION ALL
+SELECT 107 AS row_no,'GFR (Estimated Glomerular Filtration Rate)' AS test_name,300.00 AS amount
+UNION ALL
+SELECT 108 AS row_no,'GGT' AS test_name,450.00 AS amount
+UNION ALL
+SELECT 109 AS row_no,'Globulin' AS test_name,200.00 AS amount
+UNION ALL
+SELECT 110 AS row_no,'Gram''s Stain' AS test_name,300.00 AS amount
+UNION ALL
+SELECT 111 AS row_no,'GTT' AS test_name,250.00 AS amount
+UNION ALL
+SELECT 112 AS row_no,'H-ALB' AS test_name,800.00 AS amount
+UNION ALL
+SELECT 113 AS row_no,'HAV IgM' AS test_name,1000.00 AS amount
+UNION ALL
+SELECT 114 AS row_no,'HbA1c' AS test_name,500.00 AS amount
+UNION ALL
+SELECT 115 AS row_no,'HBeAg ((QUANTITIVE)' AS test_name,1300.00 AS amount
+UNION ALL
+SELECT 116 AS row_no,'HBsAg (ELFA )' AS test_name,800.00 AS amount
+UNION ALL
+SELECT 117 AS row_no,'HBsAg (Hepatitis B Surface Antigen)' AS test_name,0.00 AS amount
+UNION ALL
+SELECT 118 AS row_no,'HBs Antigen (Australia Antigen) Quantitative' AS test_name,800.00 AS amount
+UNION ALL
+SELECT 119 AS row_no,'HB, TLC, DLC, ESR' AS test_name,200.00 AS amount
+UNION ALL
+SELECT 120 AS row_no,'HBV DNA QUANTITATIVE (Taqman) REAL TIME PCR (EDTA & CLOTE)' AS test_name,6000.00 AS amount
+UNION ALL
+SELECT 121 AS row_no,'HBV DNA QUANTITATIVE ( VIRAL LOAD ) PCR(EDTA & CLOTE) (' AS test_name,6300.00 AS amount
+UNION ALL
+SELECT 122 AS row_no,'HBV DNA Viral Load – Quantitative (Real-Time PCR)' AS test_name,3500.00 AS amount
+UNION ALL
+SELECT 123 AS row_no,'Hct' AS test_name,150.00 AS amount
+UNION ALL
+SELECT 124 AS row_no,'HDL Cholesterol' AS test_name,300.00 AS amount
+UNION ALL
+SELECT 125 AS row_no,'Hemoglobin' AS test_name,80.00 AS amount
+UNION ALL
+SELECT 126 AS row_no,'HIV 1 & 2 Antigen/Antibody (p24)' AS test_name,800.00 AS amount
+UNION ALL
+SELECT 127 AS row_no,'HLA B27 (EDTA )' AS test_name,2200.00 AS amount
+UNION ALL
+SELECT 128 AS row_no,'HLA-B-27 (EDTA)' AS test_name,2300.00 AS amount
+UNION ALL
+SELECT 129 AS row_no,'HOMA-IR HOMA-IR (Beta Cell Function, and Insulin Sensitivity )' AS test_name,1250.00 AS amount
+UNION ALL
+SELECT 130 AS row_no,'HOMOCYSTEINE(CLOT)' AS test_name,1500.00 AS amount
+UNION ALL
+SELECT 131 AS row_no,'HPLC ( EDTA)' AS test_name,1350.00 AS amount
+UNION ALL
+SELECT 132 AS row_no,'IgE ( CLOT)' AS test_name,700.00 AS amount
+UNION ALL
+SELECT 133 AS row_no,'Indirect Coomb''s Test (CLOT)' AS test_name,700.00 AS amount
+UNION ALL
+SELECT 134 AS row_no,'Inhibin-B' AS test_name,2400.00 AS amount
+UNION ALL
+SELECT 135 AS row_no,'Insulin Growth Factor - I (IGF-I)' AS test_name,4200.00 AS amount
+UNION ALL
+SELECT 136 AS row_no,'Intact Parathyroid Hormone (iPTH)' AS test_name,2000.00 AS amount
+UNION ALL
+SELECT 137 AS row_no,'Interpretation' AS test_name,0.00 AS amount
+UNION ALL
+SELECT 138 AS row_no,'Iron' AS test_name,400.00 AS amount
+UNION ALL
+SELECT 139 AS row_no,'Iron Studies' AS test_name,1700.00 AS amount
+UNION ALL
+SELECT 140 AS row_no,'KARYOTYPE PERIPHERRAL BLOOD (SINGLE)' AS test_name,4300.00 AS amount
+UNION ALL
+SELECT 141 AS row_no,'Kidney Function Test (KFT)' AS test_name,1400.00 AS amount
+UNION ALL
+SELECT 142 AS row_no,'LDH' AS test_name,500.00 AS amount
+UNION ALL
+SELECT 143 AS row_no,'LDL Cholesterol' AS test_name,250.00 AS amount
+UNION ALL
+SELECT 144 AS row_no,'LDL / HDL' AS test_name,400.00 AS amount
+UNION ALL
+SELECT 145 AS row_no,'LFT' AS test_name,700.00 AS amount
+UNION ALL
+SELECT 146 AS row_no,'LH' AS test_name,600.00 AS amount
+UNION ALL
+SELECT 147 AS row_no,'Lipase' AS test_name,500.00 AS amount
+UNION ALL
+SELECT 148 AS row_no,'Lipid Profile' AS test_name,700.00 AS amount
+UNION ALL
+SELECT 149 AS row_no,'Lithium (LI)' AS test_name,900.00 AS amount
+UNION ALL
+SELECT 150 AS row_no,'LUPUS ANTICOAGULANT ( LA )' AS test_name,1600.00 AS amount
+UNION ALL
+SELECT 151 AS row_no,'Magnesium' AS test_name,500.00 AS amount
+UNION ALL
+SELECT 152 AS row_no,'Mantoux test' AS test_name,400.00 AS amount
+UNION ALL
+SELECT 153 AS row_no,'MCH' AS test_name,150.00 AS amount
+UNION ALL
+SELECT 154 AS row_no,'MCHC' AS test_name,150.00 AS amount
+UNION ALL
+SELECT 155 AS row_no,'MCV' AS test_name,150.00 AS amount
+UNION ALL
+SELECT 156 AS row_no,'Metamyelocytes' AS test_name,0.00 AS amount
+UNION ALL
+SELECT 157 AS row_no,'MF' AS test_name,1000.00 AS amount
+UNION ALL
+SELECT 158 AS row_no,'MOM (Free ß - Subunit of ß - HCG)' AS test_name,0.00 AS amount
+UNION ALL
+SELECT 159 AS row_no,'MOM (Nuchal Translucency (NT))' AS test_name,0.00 AS amount
+UNION ALL
+SELECT 160 AS row_no,'MOM (Pregnancy Associated Plasma Protein - A)' AS test_name,0.00 AS amount
+UNION ALL
+SELECT 161 AS row_no,'MP (Card Test)' AS test_name,150.00 AS amount
+UNION ALL
+SELECT 162 AS row_no,'MP (Microscopic)' AS test_name,150.00 AS amount
+UNION ALL
+SELECT 163 AS row_no,'MPV' AS test_name,150.00 AS amount
+UNION ALL
+SELECT 164 AS row_no,'Myelocytes' AS test_name,0.00 AS amount
+UNION ALL
+SELECT 165 AS row_no,'Non-HDL cholesterol' AS test_name,150.00 AS amount
+UNION ALL
+SELECT 166 AS row_no,'Non-invasive Prenatal Test (NIPT)******' AS test_name,10000.00 AS amount
+UNION ALL
+SELECT 167 AS row_no,'N-TERMINAL PRO B-TYPE NATRIURETIC PEPTIDE (NT-proBNP)' AS test_name,5.00 AS amount
+UNION ALL
+SELECT 168 AS row_no,'NT-pro BNP' AS test_name,1.00 AS amount
+UNION ALL
+SELECT 169 AS row_no,'NT-PRO BNP' AS test_name,3300.00 AS amount
+UNION ALL
+SELECT 170 AS row_no,'Nuchal Translucency (NT)' AS test_name,0.00 AS amount
+UNION ALL
+SELECT 171 AS row_no,'Occult Blood, Stool' AS test_name,150.00 AS amount
+UNION ALL
+SELECT 172 AS row_no,'PAP SMEAR' AS test_name,1100.00 AS amount
+UNION ALL
+SELECT 173 AS row_no,'Platelet' AS test_name,1.00 AS amount
+UNION ALL
+SELECT 174 AS row_no,'Platelet Count' AS test_name,150.00 AS amount
+UNION ALL
+SELECT 175 AS row_no,'Pleural Fluid Examination' AS test_name,500.00 AS amount
+UNION ALL
+SELECT 176 AS row_no,'Pregnancy Associated Plasma Protein - A' AS test_name,0.00 AS amount
+UNION ALL
+SELECT 177 AS row_no,'Pregnancy Profile - 1' AS test_name,1900.00 AS amount
+UNION ALL
+SELECT 178 AS row_no,'Pregnancy Profile - 2' AS test_name,2550.00 AS amount
+UNION ALL
+SELECT 179 AS row_no,'Pregnancy Profile - 3' AS test_name,1350.00 AS amount
+UNION ALL
+SELECT 180 AS row_no,'Preoperative' AS test_name,2200.00 AS amount
+UNION ALL
+SELECT 181 AS row_no,'PROCALCITONIN' AS test_name,2500.00 AS amount
+UNION ALL
+SELECT 182 AS row_no,'Products of Conception (POC) Karyotyping reflex to Fish ( 5 Probes ) (FISH)' AS test_name,5000.00 AS amount
+UNION ALL
+SELECT 183 AS row_no,'PROGESTERONE' AS test_name,1300.00 AS amount
+UNION ALL
+SELECT 184 AS row_no,'Promyelocytes' AS test_name,0.00 AS amount
+UNION ALL
+SELECT 185 AS row_no,'PROSTATE SPECIFIC ANTIGEN (FREE )- FPSA' AS test_name,1200.00 AS amount
+UNION ALL
+SELECT 186 AS row_no,'PROTEIN ELECTROPHORESIS BY SEBIA CAPILLARY' AS test_name,2.00 AS amount
+UNION ALL
+SELECT 187 AS row_no,'PSA ( Prostatic Specific Antigen Total )' AS test_name,900.00 AS amount
+UNION ALL
+SELECT 188 AS row_no,'P TIME WITH INR' AS test_name,350.00 AS amount
+UNION ALL
+SELECT 189 AS row_no,'PUS FOR CULTURE AND SENSITIVITY (C/S)' AS test_name,500.00 AS amount
+UNION ALL
+SELECT 190 AS row_no,'Quadruple Marker' AS test_name,3100.00 AS amount
+UNION ALL
+SELECT 191 AS row_no,'RBC MORPHOLOGY-' AS test_name,1.00 AS amount
+UNION ALL
+SELECT 192 AS row_no,'RBS' AS test_name,50.00 AS amount
+UNION ALL
+SELECT 193 AS row_no,'Renal Function Test (RFT)' AS test_name,1400.00 AS amount
+UNION ALL
+SELECT 194 AS row_no,'Report of Scraping Cytology' AS test_name,1500.00 AS amount
+UNION ALL
+SELECT 195 AS row_no,'REPORT ON THE ESTIMATION OF DOUBLE MARKER WITH GRAPH' AS test_name,2500.00 AS amount
+UNION ALL
+SELECT 196 AS row_no,'Reticulocyte Count' AS test_name,450.00 AS amount
+UNION ALL
+SELECT 197 AS row_no,'RF (Quantitative)' AS test_name,450.00 AS amount
+UNION ALL
+SELECT 198 AS row_no,'RK 39' AS test_name,2000.00 AS amount
+UNION ALL
+SELECT 199 AS row_no,'Rubella IgG' AS test_name,1200.00 AS amount
+UNION ALL
+SELECT 200 AS row_no,'Rubella IgG + IgM' AS test_name,1500.00 AS amount
+UNION ALL
+SELECT 201 AS row_no,'Rubella IgM' AS test_name,1050.00 AS amount
+UNION ALL
+SELECT 202 AS row_no,'Sample Collection Time' AS test_name,0.00 AS amount
+UNION ALL
+SELECT 203 AS row_no,'Scrub Typhus IgG' AS test_name,1000.00 AS amount
+UNION ALL
+SELECT 204 AS row_no,'Scrub Typhus IgM' AS test_name,1000.00 AS amount
+UNION ALL
+SELECT 205 AS row_no,'Scrub Typhus IgM & IgG CARD' AS test_name,1000.00 AS amount
+UNION ALL
+SELECT 206 AS row_no,'Semen Examination' AS test_name,400.00 AS amount
+UNION ALL
+SELECT 207 AS row_no,'Serology HCV, HbsAg, HIV1/2 ,VDRL' AS test_name,1630.00 AS amount
+UNION ALL
+SELECT 208 AS row_no,'SEROLOGY ( HIV, HBsAg , HCV )' AS test_name,1500.00 AS amount
+UNION ALL
+SELECT 209 AS row_no,'Serum Albumin' AS test_name,150.00 AS amount
+UNION ALL
+SELECT 210 AS row_no,'Serum Alkaline Phosphatase' AS test_name,200.00 AS amount
+UNION ALL
+SELECT 211 AS row_no,'Serum Amylase' AS test_name,500.00 AS amount
+UNION ALL
+SELECT 212 AS row_no,'Serum Bilirubin (Direct/Conjugated)' AS test_name,150.00 AS amount
+UNION ALL
+SELECT 213 AS row_no,'Serum Bilirubin (Indirect/Unconjugated)' AS test_name,100.00 AS amount
+UNION ALL
+SELECT 214 AS row_no,'Serum Bilirubin (Total)' AS test_name,150.00 AS amount
+UNION ALL
+SELECT 215 AS row_no,'Serum Calcium' AS test_name,300.00 AS amount
+UNION ALL
+SELECT 216 AS row_no,'Serum Chloride' AS test_name,200.00 AS amount
+UNION ALL
+SELECT 217 AS row_no,'SERUM CORTISOL (Test Conducted Using CLIA Technology )' AS test_name,1000.00 AS amount
+UNION ALL
+SELECT 218 AS row_no,'Serum Creatinine' AS test_name,150.00 AS amount
+UNION ALL
+SELECT 219 AS row_no,'Serum Electrolyte' AS test_name,400.00 AS amount
+UNION ALL
+SELECT 220 AS row_no,'Serum Phosphorus' AS test_name,520.00 AS amount
+UNION ALL
+SELECT 221 AS row_no,'Serum Potassium' AS test_name,300.00 AS amount
+UNION ALL
+SELECT 222 AS row_no,'Serum Prolactin' AS test_name,600.00 AS amount
+UNION ALL
+SELECT 223 AS row_no,'Serum Protein' AS test_name,200.00 AS amount
+UNION ALL
+SELECT 224 AS row_no,'Serum protein electrophoresis' AS test_name,1400.00 AS amount
+UNION ALL
+SELECT 225 AS row_no,'Serum Sodium' AS test_name,250.00 AS amount
+UNION ALL
+SELECT 226 AS row_no,'Serum Sodium & Potassium' AS test_name,400.00 AS amount
+UNION ALL
+SELECT 227 AS row_no,'Serum Urea' AS test_name,150.00 AS amount
+UNION ALL
+SELECT 228 AS row_no,'Serum Urea and Creatinine' AS test_name,300.00 AS amount
+UNION ALL
+SELECT 229 AS row_no,'SGOT' AS test_name,150.00 AS amount
+UNION ALL
+SELECT 230 AS row_no,'SGPT' AS test_name,150.00 AS amount
+UNION ALL
+SELECT 231 AS row_no,'Skin smear for AFB' AS test_name,600.00 AS amount
+UNION ALL
+SELECT 232 AS row_no,'Skin test for Leprosy' AS test_name,550.00 AS amount
+UNION ALL
+SELECT 233 AS row_no,'small biopsy tissue from cervical growth.' AS test_name,1200.00 AS amount
+UNION ALL
+SELECT 234 AS row_no,'SPUTUM CULTURE AND SENSITIVITY TEST' AS test_name,500.00 AS amount
+UNION ALL
+SELECT 235 AS row_no,'Stool C/S' AS test_name,550.00 AS amount
+UNION ALL
+SELECT 236 AS row_no,'Stool for Reducing Substance' AS test_name,250.00 AS amount
+UNION ALL
+SELECT 237 AS row_no,'Stool reducing substances' AS test_name,200.00 AS amount
+UNION ALL
+SELECT 238 AS row_no,'Stool Routine Examination' AS test_name,150.00 AS amount
+UNION ALL
+SELECT 239 AS row_no,'Swab C/S' AS test_name,600.00 AS amount
+UNION ALL
+SELECT 240 AS row_no,'T3' AS test_name,250.00 AS amount
+UNION ALL
+SELECT 241 AS row_no,'TB Gold (Heparin Vial (Green Top)' AS test_name,3500.00 AS amount
+UNION ALL
+SELECT 242 AS row_no,'Testosterone Free' AS test_name,1100.00 AS amount
+UNION ALL
+SELECT 243 AS row_no,'Testosterone Total' AS test_name,1000.00 AS amount
+UNION ALL
+SELECT 244 AS row_no,'TG / HDL' AS test_name,400.00 AS amount
+UNION ALL
+SELECT 245 AS row_no,'Throat C/S' AS test_name,550.00 AS amount
+UNION ALL
+SELECT 246 AS row_no,'Thyroglobulin Antibody (TgAb)' AS test_name,2000.00 AS amount
+UNION ALL
+SELECT 247 AS row_no,'Thyroglobulin (TG)' AS test_name,1800.00 AS amount
+UNION ALL
+SELECT 248 AS row_no,'THYROIDE RECEPTOR ANTIBODY' AS test_name,2500.00 AS amount
+UNION ALL
+SELECT 249 AS row_no,'THYROID PROFILE TSH, T4, T3' AS test_name,700.00 AS amount
+UNION ALL
+SELECT 250 AS row_no,'THYROXINE (T4)' AS test_name,250.00 AS amount
+UNION ALL
+SELECT 251 AS row_no,'TIBC' AS test_name,600.00 AS amount
+UNION ALL
+SELECT 252 AS row_no,'TLC' AS test_name,150.00 AS amount
+UNION ALL
+SELECT 253 AS row_no,'TLC DLC ESR' AS test_name,200.00 AS amount
+UNION ALL
+SELECT 254 AS row_no,'Torch profile' AS test_name,2600.00 AS amount
+UNION ALL
+SELECT 255 AS row_no,'Total Cholesterol' AS test_name,250.00 AS amount
+UNION ALL
+SELECT 256 AS row_no,'Total Iron Binding Capacity' AS test_name,1500.00 AS amount
+UNION ALL
+SELECT 257 AS row_no,'Total RBC Count' AS test_name,100.00 AS amount
+UNION ALL
+SELECT 258 AS row_no,'TO WHOM IT MY CONCERN' AS test_name,1.00 AS amount
+UNION ALL
+SELECT 259 AS row_no,'Toxo IgG' AS test_name,500.00 AS amount
+UNION ALL
+SELECT 260 AS row_no,'Toxo IgM' AS test_name,500.00 AS amount
+UNION ALL
+SELECT 261 AS row_no,'TPHA/TRPA' AS test_name,1200.00 AS amount
+UNION ALL
+SELECT 262 AS row_no,'Transferrin Saturation' AS test_name,0.00 AS amount
+UNION ALL
+SELECT 263 AS row_no,'Triglycerides' AS test_name,250.00 AS amount
+UNION ALL
+SELECT 264 AS row_no,'TRIIODOTHYRONINE (T3)' AS test_name,250.00 AS amount
+UNION ALL
+SELECT 265 AS row_no,'Triple Marker ***' AS test_name,2700.00 AS amount
+UNION ALL
+SELECT 266 AS row_no,'Troponin I' AS test_name,1600.00 AS amount
+UNION ALL
+SELECT 267 AS row_no,'TROPONIN T' AS test_name,1500.00 AS amount
+UNION ALL
+SELECT 268 AS row_no,'TSH' AS test_name,0.00 AS amount
+UNION ALL
+SELECT 269 AS row_no,'TSH(ELFA)' AS test_name,300.00 AS amount
+UNION ALL
+SELECT 270 AS row_no,'Typhidot Antibodies' AS test_name,500.00 AS amount
+UNION ALL
+SELECT 271 AS row_no,'TYPHI DOT IgG' AS test_name,500.00 AS amount
+UNION ALL
+SELECT 272 AS row_no,'TYPHI DOT IgM' AS test_name,500.00 AS amount
+UNION ALL
+SELECT 273 AS row_no,'UIBC - SERUM' AS test_name,1000.00 AS amount
+UNION ALL
+SELECT 274 AS row_no,'UPT' AS test_name,100.00 AS amount
+UNION ALL
+SELECT 275 AS row_no,'Urea / Creatinine Ratio' AS test_name,320.00 AS amount
+UNION ALL
+SELECT 276 AS row_no,'Uric Acid' AS test_name,200.00 AS amount
+UNION ALL
+SELECT 277 AS row_no,'URINE ALBUMIN CREATININE RATIO (ACR)' AS test_name,600.00 AS amount
+UNION ALL
+SELECT 278 AS row_no,'URINE C/S' AS test_name,500.00 AS amount
+UNION ALL
+SELECT 279 AS row_no,'Urine for creatinine' AS test_name,100.00 AS amount
+UNION ALL
+SELECT 280 AS row_no,'Urine for Ketone' AS test_name,150.00 AS amount
+UNION ALL
+SELECT 281 AS row_no,'Urine for Microalbumin' AS test_name,400.00 AS amount
+UNION ALL
+SELECT 282 AS row_no,'Urine for Protein' AS test_name,300.00 AS amount
+UNION ALL
+SELECT 283 AS row_no,'URINE PROTEIN TO CREATININE RATIO (UPCR)' AS test_name,700.00 AS amount
+UNION ALL
+SELECT 284 AS row_no,'Urine Routine Examination' AS test_name,200.00 AS amount
+UNION ALL
+SELECT 285 AS row_no,'Urine Sugar Fasting' AS test_name,50.00 AS amount
+UNION ALL
+SELECT 286 AS row_no,'Urine Sugar PP' AS test_name,100.00 AS amount
+UNION ALL
+SELECT 287 AS row_no,'Urine Sugar Random' AS test_name,100.00 AS amount
+UNION ALL
+SELECT 288 AS row_no,'Vaginal Swab C/S' AS test_name,500.00 AS amount
+UNION ALL
+SELECT 289 AS row_no,'VALPORIC ACID (SODIUM VALPROATE)' AS test_name,1000.00 AS amount
+UNION ALL
+SELECT 290 AS row_no,'VDRL' AS test_name,150.00 AS amount
+UNION ALL
+SELECT 291 AS row_no,'VITAMIN B12' AS test_name,1500.00 AS amount
+UNION ALL
+SELECT 292 AS row_no,'VITAMIN D3 (25-OH VITAMIN D)' AS test_name,1400.00 AS amount
+UNION ALL
+SELECT 293 AS row_no,'VLDL Cholesterol' AS test_name,200.00 AS amount
+UNION ALL
+SELECT 294 AS row_no,'WBC Count' AS test_name,150.00 AS amount
+UNION ALL
+SELECT 295 AS row_no,'WBC MORPHOLOGY-' AS test_name,1.00 AS amount
+UNION ALL
+SELECT 296 AS row_no,'Widal (Slide Method).' AS test_name,200.00 AS amount
+UNION ALL
+SELECT 297 AS row_no,'Zinc' AS test_name,1500.00 AS amount
+) x
 JOIN lab_tests t ON t.code=CONCAT('MEDIPOINT-',LPAD(x.row_no,4,'0'))
 JOIN laboratories l ON l.id=t.laboratory_id AND l.code='CHB-LAB'
 ON DUPLICATE KEY UPDATE source_test_name=VALUES(source_test_name),
