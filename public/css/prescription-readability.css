@@ -85,3 +85,34 @@
     font-size: 12px;
   }
 }
+
+
+/* Make patient demographics clearly readable in the prescription header. */
+.rx-patient-bar > div {
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+.rx-patient-identity > strong {
+  font-size: 14px;
+  line-height: 1.3;
+}
+.rx-patient-bar b,
+.rx-patient-bar strong {
+  font-size: inherit;
+}
+.rx-patient-bar .rx-health-barcode {
+  font-size: 8px;
+}
+.rx-patient-bar .rx-health-barcode img {
+  width: 112px;
+  height: 34px;
+}
+@media print {
+  .rx-patient-bar > div {
+    font-size: 11px;
+    line-height: 1.35;
+  }
+  .rx-patient-identity > strong {
+    font-size: 13px;
+  }
+}
