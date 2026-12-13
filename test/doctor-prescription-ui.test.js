@@ -390,3 +390,29 @@ test('printed prescription header includes patient address, referral attribution
   assert.match(view, /prescription\.bp/);
   assert.match(view, /formatDateTime\(prescription\.created_at\)/);
 });
+
+
+test('suggested investigations render in the left prescription column', () => {
+  const view = fs.readFileSync(path.join(__dirname, '..', 'views', 'print', 'prescription.ejs'), 'utf8');
+  const leftStart = view.indexOf('<div class="rx-left">');
+  const rightStart = view.indexOf('<div class="rx-right">');
+  const investigations = view.indexOf('Suggested Investigations');
+  assert.ok(leftStart >= 0 && rightStart > leftStart && investigations > leftStart && investigations < rightStart);
+  assert.doesNotMatch(view.slice(rightStart), /Suggested Investigations/);
+});
+
+test('prescription patient header uses larger readable demographic typography', () => {
+  const css = fs.readFileSync(path.join(__dirname, '..', 'public', 'css', 'prescription-readability.css'), 'utf8');
+  assert.match(css, /\.rx-patient-bar\s*>\s*div\s*\{[^}]*font-size:\s*11\.5px/s);
+  assert.match(css, /\.rx-patient-identity\s*>\s*strong\s*\{[^}]*font-size:\s*14px/s);
+  const view = fs.readFileSync(path.join(__dirname, '..', 'views', 'print', 'prescription.ejs'), 'utf8');
+  assert.match(view, /Age \/ Gender:<\/b> <%= patientAge %>/);
+});
+
+test('pharmacy bill prints in compact half-A4 A5 landscape format', () => {
+  const view = fs.readFileSync(path.join(__dirname, '..', 'views', 'pharmacy', 'sale-detail.ejs'), 'utf8');
+  assert.match(view, /@page\{size:A5 landscape;margin:6mm\}/);
+  assert.match(view, /grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/);
+  assert.match(view, /\.pharmacy-bill-table th,.pharmacy-bill-table td\{font-size:6\.5px;padding:1\.5px 2px\}/);
+  assert.match(view, /\.pharmacy-bill-signatures\{margin-top:10px/);
+});
