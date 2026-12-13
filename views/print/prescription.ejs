@@ -3,8 +3,7 @@
 <link rel="stylesheet" href="/css/prescription-readability.css">
 
 <%
-  const formatPatientAge = require('../../utils/age').formatPatientAge;
-  const patientAge = formatPatientAge(prescription.patient_dob, prescription.created_at) ||
+  const patientAge = prescription.patient_age_full ||
     (prescription.age_years != null ? `${prescription.age_years} years` : '—');
   let history = prescription.personal_history;
   if (typeof history === 'string') {
