@@ -12,7 +12,8 @@ const resultView = fs.readFileSync(path.join(root, 'views/lab/result.ejs'), 'utf
 const printReport = fs.readFileSync(path.join(root, 'views/print/lab-report.ejs'), 'utf8');
 
 test('Medipoint migration imports all 297 source rows with stable row-number codes', () => {
-  const matches = [...migration.matchAll(/SELECT (\d+) AS row_no,'((?:''|[^'])*)' AS test_name,([\d.]+) AS amount/g)];
+  const firstImport = migration.slice(migration.indexOf('FROM (\n'), migration.indexOf(') x\nJOIN laboratories'));
+  const matches = [...firstImport.matchAll(/SELECT (\d+) AS row_no,'((?:''|[^'])*)' AS test_name,([\d.]+) AS amount/g)];
   assert.equal(matches.length, 297);
   assert.deepEqual(matches.map(m => Number(m[1])), Array.from({ length: 297 }, (_, i) => i + 1));
   assert.equal(new Set(matches.map(m => m[1])).size, 297);
