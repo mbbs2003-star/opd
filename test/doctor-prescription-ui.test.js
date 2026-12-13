@@ -407,6 +407,9 @@ test('prescription patient header uses larger readable demographic typography', 
   assert.match(css, /\.rx-patient-identity\s*>\s*strong\s*\{[^}]*font-size:\s*14px/s);
   const view = fs.readFileSync(path.join(__dirname, '..', 'views', 'print', 'prescription.ejs'), 'utf8');
   assert.match(view, /Age \/ Gender:<\/b> <%= patientAge %>/);
+  assert.match(view, /replace\(\/\\byears\?\\b\/gi, 'Y'\)/);
+  assert.match(view, /replace\(\/\\bmonths\?\\b\/gi, 'M'\)/);
+  assert.match(view, /replace\(\/\\bdays\?\\b\/gi, 'D'\)/);
 });
 
 test('pharmacy bill prints in compact half-A4 A5 landscape format', () => {

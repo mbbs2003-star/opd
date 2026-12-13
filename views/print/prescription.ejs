@@ -3,8 +3,12 @@
 <link rel="stylesheet" href="/css/prescription-readability.css">
 
 <%
-  const patientAge = prescription.patient_age_full ||
+  const rawPatientAge = prescription.patient_age_full ||
     (prescription.age_years != null ? `${prescription.age_years} years` : '—');
+  const patientAge = String(rawPatientAge)
+    .replace(/\byears?\b/gi, 'Y')
+    .replace(/\bmonths?\b/gi, 'M')
+    .replace(/\bdays?\b/gi, 'D');
   let history = prescription.personal_history;
   if (typeof history === 'string') {
     try { history = JSON.parse(history); } catch (_) { history = {}; }
