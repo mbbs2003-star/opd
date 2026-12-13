@@ -4,7 +4,7 @@ function parseDate(value) {
     if (Number.isNaN(value.getTime())) return null;
     return { year: value.getFullYear(), month: value.getMonth(), day: value.getDate() };
   }
-  const match = String(value).slice(0, 10).match(/^(\\d{4})-(\\d{2})-(\\d{2})$/);
+  const match = String(value).slice(0, 10).match(/^(\d{4})-(\d{2})-(\d{2})$/);
   if (!match) return null;
   const year = Number(match[1]);
   const month = Number(match[2]) - 1;
