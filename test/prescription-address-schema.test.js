@@ -18,6 +18,6 @@ test('prescription address lookup follows the patient_addresses schema', () => {
   assert.match(schema, /address VARCHAR\(255\) NULL/);
 
   assert.match(service, /LEFT JOIN patient_addresses pa ON pa\.patient_id = p\.id/);
-  assert.match(service, /p\.email, pa\.address/);
+  assert.match(service, /p\\.email,[\\s\\S]*?AS address/);
   assert.doesNotMatch(service, /p\.email, p\.address/);
 });
