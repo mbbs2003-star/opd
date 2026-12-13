@@ -3,6 +3,9 @@
 <link rel="stylesheet" href="/css/prescription-readability.css">
 
 <%
+  const formatPatientAge = require('../../utils/age').formatPatientAge;
+  const patientAge = formatPatientAge(prescription.patient_dob, prescription.created_at) ||
+    (prescription.age_years != null ? `${prescription.age_years} years` : '—');
   let history = prescription.personal_history;
   if (typeof history === 'string') {
     try { history = JSON.parse(history); } catch (_) { history = {}; }
@@ -37,7 +40,7 @@
   <div class="rx-patient-bar">
     <div class="rx-patient-identity">
       <strong>Patient: <%= prescription.patient_name %></strong>
-      <span><b>Age / Gender:</b> <%= prescription.age_years || '—' %> yrs / <%= prescription.gender || '—' %></span>
+      <span><b>Age / Gender:</b> <%= patientAge %> / <%= prescription.gender || '—' %></span>
       <span><b>Health ID:</b> <%= prescription.health_id %></span>
       <% if (prescription.mobile) { %><span><b>Mobile:</b> <%= prescription.mobile %></span><% } %>
       <% if (prescription.address) { %><span class="rx-patient-address"><b>Address:</b> <%= prescription.address %></span><% } %>
