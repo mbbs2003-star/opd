@@ -361,7 +361,7 @@ async function amendPrescription(prescriptionId, items, reason, actorUserId) {
 
 async function getPrescription(prescriptionId) {
   const [[prescription]] = await pool.execute(
-    `SELECT pr.*, p.health_id, p.name AS patient_name, p.age_years, p.gender, p.mobile, p.email,
+    `SELECT pr.*, p.health_id, p.name AS patient_name, p.age_years, DATE_FORMAT(p.dob, '%Y-%m-%d') AS patient_dob, p.gender, p.mobile, p.email,
             CONCAT_WS(', ', NULLIF(pa.address, ''), NULLIF(pa.village_town, ''),
               NULLIF(pa.police_station, ''), NULLIF(pa.district, ''),
               NULLIF(pa.state, ''), NULLIF(pa.pin_code, '')) AS address,
