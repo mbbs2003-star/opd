@@ -402,6 +402,10 @@ async function getPrescription(prescriptionId) {
     { id: prescriptionId }
   );
   if (!prescription) return null;
+  prescription.patient_age_full = require('../utils/age').formatPatientAge(
+    prescription.patient_dob,
+    prescription.created_at
+  );
 
   let [items] = await pool.execute(
     `SELECT pi.*,
