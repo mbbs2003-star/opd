@@ -421,21 +421,29 @@ test('pharmacy bill prints in compact half-A4 A5 landscape format', () => {
 });
 
 
-test('blank prescription letterhead modes include patient address, referral, BP, weight and visit date', () => {
+test('blank prescription letterhead modes use the same complete age, vitals and date sources as OPD prescriptions', () => {
   const service = fs.readFileSync(path.join(__dirname, '..', 'services', 'opdService.js'), 'utf8');
   const view = fs.readFileSync(path.join(__dirname, '..', 'views', 'print', 'blank-prescription.ejs'), 'utf8');
   const css = fs.readFileSync(path.join(__dirname, '..', 'public', 'css', 'print.css'), 'utf8');
-  assert.match(service, /AS patient_address/);
-  assert.match(service, /COALESCE\(NULLIF\(a\.referral_code, ''\), NULLIF\(p\.referral_code, ''\)\) AS referral_code/);
-  assert.match(service, /AS referral_provider_name/);
-  assert.match(service, /av\.bp, av\.weight_kg/);
+  assert.match(service, /DATE_FORMAT\(p\.dob, '%Y-%m-%d'\) AS patient_dob/);
+  assert.match(service, /formatPatientAge\([\s\S]*?appt\.patient_dob,[\s\S]*?appt\.appointment_date/);
+  assert.match(service, /COALESCE\(av\.bp, vt\.bp\) AS bp/);
+  assert.match(service, /COALESCE\(av\.weight_kg, vt\.weight_kg\) AS weight_kg/);
   assert.match(service, /LEFT JOIN appointment_vitals av ON av\.visit_id = v\.id/);
+  assert.match(service, /LEFT JOIN opd_consultations c ON c\.visit_id = v\.id/);
+  assert.match(service, /LEFT JOIN vitals vt ON vt\.consultation_id = c\.id/);
+  assert.match(service, /COALESCE\(NULLIF\(a\.referral_code, ''\), NULLIF\(p\.referral_code, ''\),[\s\S]*?rp\.referral_code[\s\S]*?patient_rp\.referral_code/);
   assert.match(view, /appointment\.patient_address/);
   assert.match(view, /appointment\.referral_code/);
   assert.match(view, /appointment\.referral_provider_name/);
   assert.match(view, /appointment\.weight_kg/);
   assert.match(view, /appointment\.bp/);
   assert.match(view, /formatDate\(appointment\.appointment_date\)/);
+  assert.match(view, /appointment\.slot_time/);
+  assert.match(view, /patientAge/);
+  assert.match(view, /replace\(\/\\byears\?\\b\/gi, 'Y'\)/);
+  assert.match(view, /replace\(\/\\bmonths\?\\b\/gi, 'M'\)/);
+  assert.match(view, /replace\(\/\\bdays\?\\b\/gi, 'D'\)/);
   assert.match(view, /mode === 'full'/);
   assert.match(view, /blank-prescription-preprinted-space/);
   assert.match(css, /\.blank-prescription-visit-meta/);
