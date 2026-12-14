@@ -5,9 +5,9 @@
   const rawPatientAge = appointment.patient_age_full ||
     (appointment.age_years != null ? String(appointment.age_years) + ' years' : '—');
   const patientAge = String(rawPatientAge)
-    .replace(/\\byears?\\b/gi, 'Y')
-    .replace(/\\bmonths?\\b/gi, 'M')
-    .replace(/\\bdays?\\b/gi, 'D');
+    .replace(/\byears?\b/gi, 'Y')
+    .replace(/\bmonths?\b/gi, 'M')
+    .replace(/\bdays?\b/gi, 'D');
 %>
 <% if (!mode) { %>
 <div class="blank-print-choice no-print">
