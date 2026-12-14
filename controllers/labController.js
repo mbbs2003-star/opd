@@ -104,6 +104,9 @@ async function printReport(req,res,next){try{
   const data=await labService.getResult(req.params.id);if(!data)throw new AppError('Report not found',404);if(!req.user.roles.includes('SUPER_ADMIN')&&Number(data.result.branch_id)!==Number(req.user.branch_id))throw new AppError('You do not have access to this laboratory branch',403);
   if(data.result.status!=='RELEASED'&&!req.user.permissions.includes('lab.result.release'))throw new AppError('Report has not been released',403);
   const settings=await labSmartService.getSettings(branchId(req));
+  await pool.execute("INSERT INTO lab_report_templates (test_id,layout_type,report_title,approval_status) VALUES (:testId,'PARAMETER_TABLE',:title,'PENDING_REVIEW') ON DUPLICATE KEY UPDATE test_id=VALUES(test_id)",{testId:data.result.test_id,title:data.result.test_name_snapshot});
+  const [[reportTemplate]]=await pool.execute('SELECT * FROM lab_report_templates WHERE test_id=:testId',{testId:data.result.test_id});
+  if(reportTemplate&&typeof reportTemplate.sections_json==='string'){try{reportTemplate.sections_json=JSON.parse(reportTemplate.sections_json);}catch(_){reportTemplate.sections_json=[];}}
   let qrDataUri=null,barcodeDataUri=null,shareUrl=null;
   const barcode=await bwipjs.toBuffer({bcid:'code128',text:data.result.order_code,scale:2,height:12,includetext:true});
   barcodeDataUri='data:image/png;base64,'+barcode.toString('base64');
@@ -113,7 +116,7 @@ async function printReport(req,res,next){try{
     const png=await bwipjs.toBuffer({bcid:'qrcode',text:shareUrl,scale:4,padding:1});
     qrDataUri='data:image/png;base64,'+png.toString('base64');
   }
-  res.render('print/lab-report',{layout:'layouts/blank',title:'Laboratory Report',...data,settings,qrDataUri,barcodeDataUri,shareUrl});
+  res.render('print/lab-report',{layout:'layouts/blank',title:'Laboratory Report',...data,settings,reportTemplate,qrDataUri,barcodeDataUri,shareUrl});
 }catch(err){next(err);}}
 
 async function downloadReportFile(req,res,next){try{
@@ -132,11 +135,45 @@ async function tests(req,res,next){try{
 }catch(err){next(err);}}
 
 async function showTestForm(req,res,next){try{
+  const branch=branchId(req);
   const test=req.params.id?await labService.getTest(req.params.id):null;
-  const [sections]=await pool.execute('SELECT id,name FROM lab_sections WHERE laboratory_id=(SELECT id FROM laboratories WHERE branch_id=:branchId AND is_active=1 LIMIT 1) AND is_active=1 ORDER BY name',{branchId:branchId(req)});
-  const [categories]=await pool.execute('SELECT id,name FROM lab_test_categories WHERE laboratory_id=(SELECT id FROM laboratories WHERE branch_id=:branchId AND is_active=1 LIMIT 1) AND is_active=1 ORDER BY sort_order,name',{branchId:branchId(req)});
-  res.render('lab/test-form',{title:test?'Edit Laboratory Test':'Add Laboratory Test',test,sections,categories});
+  const [[lab]]=await pool.execute('SELECT id FROM laboratories WHERE branch_id=:branchId AND is_active=1 AND deleted_at IS NULL ORDER BY id LIMIT 1',{branchId:branch});
+  if(!lab)throw new AppError('No active laboratory/diagnostic centre is configured',409);
+  const [sections]=await pool.execute('SELECT id,name FROM lab_sections WHERE laboratory_id=:labId AND is_active=1 ORDER BY name',{labId:lab.id});
+  const [categories]=await pool.execute('SELECT id,name FROM lab_test_categories WHERE laboratory_id=:labId AND is_active=1 AND deleted_at IS NULL ORDER BY sort_order,name',{labId:lab.id});
+  const [specimenTypes]=await pool.execute('SELECT id,name FROM lab_specimen_types WHERE laboratory_id=:labId AND is_active=1 ORDER BY name',{labId:lab.id});
+  const [methodologies]=await pool.execute('SELECT id,name FROM lab_methodologies WHERE laboratory_id=:labId AND is_active=1 ORDER BY name',{labId:lab.id});
+  res.render('lab/test-form',{title:test?'Edit Laboratory Test':'Add Laboratory Test',test,sections,categories,specimenTypes,methodologies});
 }catch(err){next(err);}}
+
+async function createTestOption(req,res,next){try{
+  const branch=branchId(req);
+  const kind=String(req.params.kind||'').toLowerCase();
+  const name=String(req.body.name||'').trim().replace(/\\s+/g,' ');
+  if(!['categories','specimens','methods'].includes(kind))throw new AppError('Unsupported test option type',404);
+  if(name.length<1||name.length>180)throw new AppError('Enter a name between 1 and 180 characters',422);
+  const [[lab]]=await pool.execute('SELECT id FROM laboratories WHERE branch_id=:branchId AND is_active=1 AND deleted_at IS NULL ORDER BY id LIMIT 1',{branchId:branch});
+  if(!lab)throw new AppError('No active laboratory/diagnostic centre is configured',409);
+  let row;
+  if(kind==='categories'){
+    const [[existing]]=await pool.execute('SELECT id,name FROM lab_test_categories WHERE laboratory_id=:labId AND LOWER(name)=LOWER(:name) AND is_active=1 AND deleted_at IS NULL LIMIT 1',{labId:lab.id,name});
+    if(existing)return res.json({id:existing.id,name:existing.name,existing:true});
+    const code='CUSTOM-'+Date.now().toString(36).toUpperCase();
+    const [insert]=await pool.execute('INSERT INTO lab_test_categories (laboratory_id,code,name,sort_order,is_active) VALUES (:labId,:code,:name,0,1)',{labId:lab.id,code,name});
+    row={id:insert.insertId,name};
+  }else{
+    const table=kind==='specimens'?'lab_specimen_types':'lab_methodologies';
+    const [[existing]]=await pool.execute('SELECT id,name FROM '+table+' WHERE laboratory_id=:labId AND LOWER(name)=LOWER(:name) AND is_active=1 LIMIT 1',{labId:lab.id,name});
+    if(existing)return res.json({id:existing.id,name:existing.name,existing:true});
+    const [insert]=await pool.execute('INSERT INTO '+table+' (laboratory_id,name,is_active) VALUES (:labId,:name,1)',{labId:lab.id,name});
+    row={id:insert.insertId,name};
+  }
+  res.status(201).json(row);
+}catch(err){
+  if(err instanceof AppError)return res.status(err.statusCode||422).json({error:err.message});
+  if(err.code==='ER_DUP_ENTRY')return res.status(409).json({error:'This option already exists.'});
+  next(err);
+}}
 
 async function saveTest(req,res,next){try{
   let id=Number(req.params.id||0);if(id)await labService.updateTest(id,req.body,req.user.id);else id=await labService.createTest(branchId(req),req.body,req.user.id);
@@ -308,4 +345,42 @@ async function saveTpaClaim(req,res,next){try{
   res.redirect('/lab/orders/'+req.params.id);
 }catch(err){if(err instanceof AppError){req.flash('errors',[{message:err.message}]);return res.redirect('/lab/orders/'+req.params.id);}next(err);}}
 
-module.exports={dashboard,orders,showNewOrder,createOrder,orderDetail,printBill,printSampleLabel,collectSample,receiveSample,rejectSample,resultForm,saveResult,viewResult,verifyResult,releaseResult,attachFile,printReport,downloadReportFile,tests,showTestForm,saveTest,cancelOrder,packages,packageForm,savePackage,accounting,createExpense,recordPayment,exportCsv,shareOrder,shareResult,emailReport,settings,saveSettings,reviewBuilder,saveTpaClaim,assignHomeCollection,staff,saveStaff};
+
+async function reportTemplates(req,res,next){try{
+  const branch=branchId(req),params={branchId:branch};
+  const where=['l.branch_id=:branchId','t.deleted_at IS NULL'];
+  if(req.query.q){params.q='%'+String(req.query.q).trim()+'%';where.push('(t.name LIKE :q OR t.code LIKE :q)');}
+  if(['DRAFT','PENDING_REVIEW','APPROVED'].includes(req.query.status)){params.status=req.query.status;where.push('rt.approval_status=:status');}
+  await pool.execute("INSERT INTO lab_report_templates (test_id,layout_type,report_title,approval_status) SELECT t.id,'PARAMETER_TABLE',t.name,'PENDING_REVIEW' FROM lab_tests t JOIN laboratories l ON l.id=t.laboratory_id WHERE l.branch_id=:branchId AND t.deleted_at IS NULL AND NOT EXISTS (SELECT 1 FROM lab_report_templates x WHERE x.test_id=t.id)",{branchId:branch});
+  const [templates]=await pool.execute('SELECT t.id,t.name,t.code,t.test_type,rt.layout_type,rt.approval_status,COUNT(p.id) parameter_count FROM lab_tests t JOIN laboratories l ON l.id=t.laboratory_id LEFT JOIN lab_report_templates rt ON rt.test_id=t.id LEFT JOIN lab_test_parameters p ON p.test_id=t.id AND p.is_active=1 WHERE '+where.join(' AND ')+' GROUP BY t.id,rt.id ORDER BY t.name',params);
+  res.render('lab/report-templates',{title:'Laboratory Report Formats',templates,filters:req.query});
+}catch(err){next(err);}}
+
+async function reportTemplateForm(req,res,next){try{
+  const branch=branchId(req),testId=Number(req.params.testId);
+  const [[test]]=await pool.execute('SELECT t.id,t.name,t.code,t.test_type FROM lab_tests t JOIN laboratories l ON l.id=t.laboratory_id WHERE t.id=:testId AND l.branch_id=:branchId AND t.deleted_at IS NULL',{testId,branchId:branch});
+  if(!test)throw new AppError('Laboratory test not found',404);
+  await pool.execute("INSERT INTO lab_report_templates (test_id,layout_type,report_title,approval_status) VALUES (:testId,'PARAMETER_TABLE',:title,'PENDING_REVIEW') ON DUPLICATE KEY UPDATE test_id=VALUES(test_id)",{testId,title:test.name});
+  const [[template]]=await pool.execute('SELECT * FROM lab_report_templates WHERE test_id=:testId',{testId});
+  res.render('lab/report-template-form',{title:'Configure Report Format',test,template});
+}catch(err){next(err);}}
+
+async function saveReportTemplate(req,res,next){try{
+  const branch=branchId(req),testId=Number(req.params.testId);
+  const [[test]]=await pool.execute('SELECT t.id,t.name FROM lab_tests t JOIN laboratories l ON l.id=t.laboratory_id WHERE t.id=:testId AND l.branch_id=:branchId AND t.deleted_at IS NULL',{testId,branchId:branch});
+  if(!test)throw new AppError('Laboratory test not found',404);
+  const layouts=['PARAMETER_TABLE','URINE','CULTURE','COAGULATION','HORMONE','SEROLOGY','MICROSCOPY','NARRATIVE','IMAGING','ECG'];
+  const statuses=['DRAFT','PENDING_REVIEW','APPROVED'];
+  const layoutType=layouts.includes(req.body.layoutType)?req.body.layoutType:'PARAMETER_TABLE';
+  const approvalStatus=statuses.includes(req.body.approvalStatus)?req.body.approvalStatus:'DRAFT';
+  let sections=null;
+  if(String(req.body.sectionsJson||'').trim()){
+    try{sections=JSON.parse(req.body.sectionsJson);}catch(_){throw new AppError('Custom sections must contain valid JSON.',422);}
+    if(!Array.isArray(sections)||sections.length>30||sections.some(x=>!x||typeof x!=='object'||typeof x.title!=='string'||x.title.trim().length>120||(x.note!==undefined&&typeof x.note!=='string')))throw new AppError('Sections must be a JSON array of up to 30 objects with a title and optional note.',422);
+  }
+  await pool.execute("INSERT INTO lab_report_templates (test_id,layout_type,report_title,section_heading,section_note,sections_json,approval_status,approved_by,approved_at) VALUES (:testId,:layoutType,:reportTitle,:sectionHeading,:sectionNote,:sections,:status,:approver,CASE WHEN :status2='APPROVED' THEN NOW() ELSE NULL END) ON DUPLICATE KEY UPDATE layout_type=VALUES(layout_type),report_title=VALUES(report_title),section_heading=VALUES(section_heading),section_note=VALUES(section_note),sections_json=VALUES(sections_json),approval_status=VALUES(approval_status),approved_by=VALUES(approved_by),approved_at=VALUES(approved_at)",{testId,layoutType,reportTitle:String(req.body.reportTitle||test.name).trim().slice(0,180),sectionHeading:String(req.body.sectionHeading||'').trim()||null,sectionNote:String(req.body.sectionNote||'').trim()||null,sections:sections?JSON.stringify(sections):null,status:approvalStatus,approver:approvalStatus==='APPROVED'?req.user.id:null,status2:approvalStatus});
+  req.flash('success','Report format saved for '+test.name+'.');
+  res.redirect('/lab/report-templates/'+testId);
+}catch(err){if(err instanceof AppError){req.flash('errors',[{message:err.message}]);return res.redirect('/lab/report-templates/'+req.params.testId);}next(err);}}
+
+module.exports={reportTemplates,reportTemplateForm,saveReportTemplate,dashboard,orders,showNewOrder,createOrder,orderDetail,printBill,printSampleLabel,collectSample,receiveSample,rejectSample,resultForm,saveResult,viewResult,verifyResult,releaseResult,attachFile,printReport,downloadReportFile,tests,showTestForm,createTestOption,saveTest,cancelOrder,packages,packageForm,savePackage,accounting,createExpense,recordPayment,exportCsv,shareOrder,shareResult,emailReport,settings,saveSettings,reviewBuilder,saveTpaClaim,assignHomeCollection,staff,saveStaff};
