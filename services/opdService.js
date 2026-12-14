@@ -382,15 +382,18 @@ async function listAppointments({ date = null, doctorId = null, status = null, p
 
 async function getAppointment(appointmentId) {
   const [[appt]] = await pool.execute(
-    `SELECT a.*, p.health_id, p.name AS patient_name, p.age_years, p.gender, p.mobile, p.email AS patient_email,
+    `SELECT a.*, p.health_id, p.name AS patient_name, p.age_years,
+            DATE_FORMAT(p.dob, '%Y-%m-%d') AS patient_dob, p.gender, p.mobile, p.email AS patient_email,
             CONCAT_WS(', ', NULLIF(pa.address, ''), NULLIF(pa.village_town, ''),
               NULLIF(pa.police_station, ''), NULLIF(pa.district, ''),
               NULLIF(pa.state, ''), NULLIF(pa.pin_code, '')) AS patient_address,
-            COALESCE(NULLIF(a.referral_code, ''), NULLIF(p.referral_code, '')) AS referral_code,
+            COALESCE(NULLIF(a.referral_code, ''), NULLIF(p.referral_code, ''),
+              NULLIF(rp.referral_code, ''), NULLIF(patient_rp.referral_code, '')) AS referral_code,
             COALESCE(rp.provider_name, patient_rp.provider_name) AS referral_provider_name,
             u.name AS doctor_name, d.consultation_fee, dept.name AS department_name,
-            b.name AS branch_name, rp.referral_code AS referral_provider_current_code, v.id AS visit_id, v.visit_code, v.status AS visit_status,
-            av.bp, av.weight_kg,
+            b.name AS branch_name, v.id AS visit_id, v.visit_code, v.status AS visit_status,
+            COALESCE(av.bp, vt.bp) AS bp,
+            COALESCE(av.weight_kg, vt.weight_kg) AS weight_kg,
             i.id AS invoice_id, i.status AS invoice_status, i.net_amount
      FROM appointments a
      JOIN patients p ON p.id = a.patient_id
@@ -403,11 +406,17 @@ async function getAppointment(appointmentId) {
      LEFT JOIN referral_providers rp ON rp.id = a.referral_provider_id
      LEFT JOIN opd_visits v ON v.appointment_id = a.id
      LEFT JOIN appointment_vitals av ON av.visit_id = v.id
+     LEFT JOIN opd_consultations c ON c.visit_id = v.id
+     LEFT JOIN vitals vt ON vt.consultation_id = c.id
      LEFT JOIN invoices i ON i.visit_id = v.id
      WHERE a.id = :id`,
     { id: appointmentId }
   );
   if (!appt) return null;
+  appt.patient_age_full = require('../utils/age').formatPatientAge(
+    appt.patient_dob,
+    appt.appointment_date
+  );
 
   const [history] = await pool.execute(
     `SELECT h.*, u.name AS changed_by_name FROM appointment_history h

@@ -1,6 +1,14 @@
 <script src="/js/print.js"></script>
 <link rel="stylesheet" href="/css/print.css">
 
+<%
+  const rawPatientAge = appointment.patient_age_full ||
+    (appointment.age_years != null ? String(appointment.age_years) + ' years' : '—');
+  const patientAge = String(rawPatientAge)
+    .replace(/\byears?\b/gi, 'Y')
+    .replace(/\bmonths?\b/gi, 'M')
+    .replace(/\bdays?\b/gi, 'D');
+%>
 <% if (!mode) { %>
 <div class="blank-print-choice no-print">
   <div class="blank-print-choice-card">
@@ -41,7 +49,7 @@
 
     <div class="blank-prescription-patient">
       <strong>Patient Name: <%= appointment.patient_name %></strong>
-      <span><%= appointment.age_years || '—' %> yrs · <%= appointment.gender || '—' %></span>
+      <span><b>Age / Gender:</b> <%= patientAge %> / <%= appointment.gender || '—' %></span>
       <span>Health ID: <strong><%= appointment.health_id %></strong></span>
       <% if (appointment.mobile) { %><span>Mobile: <%= appointment.mobile %></span><% } %>
       <% if (appointment.patient_address) { %><span class="blank-prescription-address"><b>Address:</b> <%= appointment.patient_address %></span><% } %>
@@ -51,7 +59,7 @@
     <div class="blank-prescription-visit-meta">
       <% if (appointment.weight_kg !== null && appointment.weight_kg !== undefined && String(appointment.weight_kg).trim() !== '') { %><span><b>Weight:</b> <strong><%= appointment.weight_kg %> kg</strong></span><% } %>
       <% if (appointment.bp) { %><span><b>BP:</b> <strong><%= appointment.bp %></strong></span><% } %>
-      <span><b>Date:</b> <strong><%= formatDate(appointment.appointment_date) %></strong></span>
+      <span><b>Date:</b> <strong><%= formatDate(appointment.appointment_date) %><% if (appointment.slot_time) { %> · <%= String(appointment.slot_time).slice(0, 5) %><% } %></strong></span>
       <% if (appointment.token_number) { %><span><b>OPD Token:</b> <strong><%= appointment.token_number %></strong></span><% } %>
     </div>
 
