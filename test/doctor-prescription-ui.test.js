@@ -419,3 +419,24 @@ test('pharmacy bill prints in compact half-A4 A5 landscape format', () => {
   assert.match(view, /\.pharmacy-bill-table th,.pharmacy-bill-table td\{font-size:6\.5px;padding:1\.5px 2px\}/);
   assert.match(view, /\.pharmacy-bill-signatures\{margin-top:10px/);
 });
+
+
+test('blank prescription letterhead modes include patient address, referral, BP, weight and visit date', () => {
+  const service = fs.readFileSync(path.join(__dirname, '..', 'services', 'opdService.js'), 'utf8');
+  const view = fs.readFileSync(path.join(__dirname, '..', 'views', 'print', 'blank-prescription.ejs'), 'utf8');
+  const css = fs.readFileSync(path.join(__dirname, '..', 'public', 'css', 'print.css'), 'utf8');
+  assert.match(service, /AS patient_address/);
+  assert.match(service, /COALESCE\(NULLIF\(a\.referral_code, ''\), NULLIF\(p\.referral_code, ''\)\) AS referral_code/);
+  assert.match(service, /AS referral_provider_name/);
+  assert.match(service, /av\.bp, av\.weight_kg/);
+  assert.match(service, /LEFT JOIN appointment_vitals av ON av\.visit_id = v\.id/);
+  assert.match(view, /appointment\.patient_address/);
+  assert.match(view, /appointment\.referral_code/);
+  assert.match(view, /appointment\.referral_provider_name/);
+  assert.match(view, /appointment\.weight_kg/);
+  assert.match(view, /appointment\.bp/);
+  assert.match(view, /formatDate\(appointment\.appointment_date\)/);
+  assert.match(view, /mode === 'full'/);
+  assert.match(view, /blank-prescription-preprinted-space/);
+  assert.match(css, /\.blank-prescription-visit-meta/);
+});

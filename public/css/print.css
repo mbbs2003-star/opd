@@ -244,7 +244,7 @@ body.print-doc {
 }
 .blank-prescription-meta{
   display:grid;
-  grid-template-columns:1.35fr 1.2fr 150px;
+  grid-template-columns:1.05fr 1.25fr 1fr 140px;
   gap:14px;
   align-items:start;
   border-top:1px solid #cbdada;
@@ -262,6 +262,16 @@ body.print-doc {
 }
 .blank-prescription-doctor strong,
 .blank-prescription-patient>strong{font-size:12px}
+.blank-prescription-visit-meta{
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+  font-size:10px;
+  line-height:1.35;
+}
+.blank-prescription-address{
+  overflow-wrap:anywhere;
+}
 .blank-prescription-health-barcode{
   text-align:center;
   font-size:7px;
@@ -276,7 +286,8 @@ body.print-doc {
 }
 .blank-prescription-health-barcode span{display:block;white-space:nowrap}
 .blank-prescription-writing-area{
-  min-height:calc(297mm - 24mm - 39mm - 52px);
+  flex:1 1 auto;
+  min-height:150mm;
 }
 @media print{
   .blank-print-choice{display:none!important}
@@ -296,6 +307,6 @@ body.print-doc {
   }
   .blank-prescription-writing-area{
     min-height:0;
-    height:calc(297mm - 24mm - 39mm - 52px);
+    flex:1 1 auto;
   }
 }
