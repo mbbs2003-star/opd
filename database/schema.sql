@@ -197,6 +197,20 @@ CREATE TABLE IF NOT EXISTS doctors (
   INDEX idx_doctors_branch (branch_id)
 ) ENGINE=InnoDB;
 
+-- A doctor may practise in multiple departments; the legacy doctors.department_id
+-- column remains as the primary/first department for backwards compatibility.
+CREATE TABLE IF NOT EXISTS doctor_departments (
+  doctor_id INT UNSIGNED NOT NULL,
+  department_id INT UNSIGNED NOT NULL,
+  assigned_by INT UNSIGNED NULL,
+  assigned_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (doctor_id, department_id),
+  INDEX idx_doctor_departments_department (department_id, doctor_id),
+  CONSTRAINT fk_doctor_departments_doctor FOREIGN KEY (doctor_id) REFERENCES doctors(id) ON DELETE CASCADE,
+  CONSTRAINT fk_doctor_departments_department FOREIGN KEY (department_id) REFERENCES departments(id) ON DELETE CASCADE,
+  CONSTRAINT fk_doctor_departments_assigned_by FOREIGN KEY (assigned_by) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+
 CREATE TABLE IF NOT EXISTS doctor_schedule_templates (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   doctor_id INT UNSIGNED NOT NULL,
